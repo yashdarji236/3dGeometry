@@ -162,15 +162,33 @@ export default function ShapeCard({ shape, onSelect, isFavorite = false, onToggl
           userSelect: 'none',
         }}
       >
-        <canvas
-          ref={canvasRef}
-          style={{
-            width: '250px',
-            height: '170px',
-            transition: 'transform 0.2s ease',
-            transform: dragging ? 'scale(1.08)' : hovered ? 'scale(1.04)' : 'scale(1)',
-          }}
-        />
+        {shape.referenceImage ? (
+          <img
+            src={shape.referenceImage}
+            alt={`${shape.name} 3D reference preview`}
+            loading="lazy"
+            draggable="false"
+            style={{
+              width: '100%',
+              height: '170px',
+              objectFit: 'cover',
+              borderRadius: '7px',
+              border: '1px solid #292E36',
+              transition: 'transform 0.25s ease',
+              transform: hovered ? 'scale(1.025)' : 'scale(1)',
+            }}
+          />
+        ) : (
+          <canvas
+            ref={canvasRef}
+            style={{
+              width: '250px',
+              height: '170px',
+              transition: 'transform 0.2s ease',
+              transform: dragging ? 'scale(1.08)' : hovered ? 'scale(1.04)' : 'scale(1)',
+            }}
+          />
+        )}
       </div>
 
       {/* Card Footer */}
