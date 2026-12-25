@@ -42,6 +42,7 @@ function Control({ control: c, value, onChange }) {
       <span>{c.label}</span>
       <span className="val">{isColor ? value.toUpperCase() : Number(value.toFixed(2))}</span>
       <input type={c.type} min={c.min} max={c.max} step={c.step} value={value}
+        style={isColor ? undefined : { '--fill': `${((value - c.min) / (c.max - c.min)) * 100}%` }}
         onChange={(e) => onChange(c.key, isColor ? e.target.value : Number(e.target.value))} />
     </label>
   );
@@ -51,15 +52,19 @@ export default function Editor({ template }) {
   // `past` holds earlier versions for Undo; `last` merges one drag or typing run into one step.
   const [state, setState] = useState(() => ({ values: load(template), past: [], last: null }));
   const [tab, setTab] = useState('text');
-  const [showRef, setShowRef] = useState(false);
   const { values, past } = state;
   const defaults = defaultsFor(template);
 
-  const change = (key, value) => setState((s) => ({
-    values: { ...s.values, [key]: value },
-    past: s.last === key ? s.past : [...s.past.slice(-49), s.values],
-    last: key,
-  }));
+  // Takes one key and value, or an object of several (used when dragging text).
+  const change = (key, value) => setState((s) => {
+    const patch = typeof key === 'string' ? { [key]: value } : key;
+    const step = Object.keys(patch).join();
+    return {
+      values: { ...s.values, ...patch },
+      past: s.last === step ? s.past : [...s.past.slice(-49), s.values],
+      last: step,
+    };
+  });
   const endStep = () => setState((s) => ({ ...s, last: null }));
   const undo = () => setState((s) => (s.past.length
     ? { values: s.past.at(-1), past: s.past.slice(0, -1), last: null } : s));
@@ -81,13 +86,11 @@ export default function Editor({ template }) {
   return (
     <main className="editor">
       <section className="canvas">
-        <TemplatePreview template={template} values={values} onChange={change} />
-        {showRef && <img className="ref" src={`/refs/${template.ref ?? template.id}.jpg`} alt="Reference for this template" />}
+        <TemplatePreview template={template} values={values} onChange={change} onDragEnd={endStep} />
       </section>
       <aside className="panel" onPointerUp={endStep} onBlur={endStep}>
         <div className="panel-head">
           <h2>{template.name}</h2>
-          <button type="button" aria-pressed={showRef} onClick={() => setShowRef((v) => !v)}>Reference</button>
         </div>
         <div className="tabs">
           {TABS.map(([id, label]) => (
@@ -115,6 +118,7 @@ export default function Editor({ template }) {
               {list.map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}
             </fieldset>
           ))}
+          {tab === 'text' && <p className="hint">You can also hold the text in the preview and drag it.</p>}
           {tab === 'scene' && <p className="hint">Drag the object in the preview to rotate it.</p>}
         </div>
         <div className="panel-foot">
