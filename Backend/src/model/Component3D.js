@@ -5,6 +5,7 @@ const Component3DSchema = new mongoose.Schema(
     id: { type: Number, required: true, unique: true },
     slug: { type: String, required: true, unique: true, index: true },
     name: { type: String, required: true },
+    referenceImage: { type: String, default: '' },
     category: { type: String, required: true, index: true },
     subCategory: { type: String, default: '' },
     geometryType: { type: String, required: true },
