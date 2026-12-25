@@ -26,7 +26,7 @@ async function seedCatalogIfNeeded() {
         },
       }))
     );
-    await Component3D.deleteMany({ slug: { $nin: catalogSlugs }, id: { $in: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] } });
+    await Component3D.deleteMany({ category: { $in: ['Interactive 3D Environments', 'Procedural Art & Generative Design', 'Advanced Motion Experiences', 'Premium 3D Product Experiences', 'Experimental Web Visuals'] }, slug: { $nin: catalogSlugs } });
     console.log(`Synced ${shapesCatalog.length} starter GeoKit templates into MongoDB.`);
   } catch (err) {
     console.error('Seed error:', err.message);
