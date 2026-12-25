@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "build:player": "vite build -c vite.player.config.js",
+    "predev": "npm run build:player",
     "dev": "vite",
+    "prebuild": "npm run build:player",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

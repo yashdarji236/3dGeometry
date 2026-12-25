@@ -1,29 +1,13 @@
 import { useState } from 'react';
-import { TEMPLATES, TEXT_CONTROLS, defaultsFor } from '../templates';
+import { TEMPLATES } from '../templates';
+import { categoryOf, promptFor } from '../templates/share';
 
-const CATEGORY = { earbuds: 'Product launch', dune: 'Product launch', reactor: '3D showcase', bloom: 'Portfolio' };
-const categoryOf = (t) => t.category ?? CATEGORY[t.id] ?? 'Exploded view';
 const CATEGORIES = ['All', ...new Set(TEMPLATES.map(categoryOf))];
 const SORTS = {
   Featured: (list) => list,
   Newest: (list) => [...list].reverse(),
   'A to Z': (list) => [...list].sort((a, b) => a.name.localeCompare(b.name)),
 };
-
-// A prompt for an AI coding tool, built from the template including the user's saved edits.
-function promptFor(t) {
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(`geokit_template_${t.id}`)) ?? {}; } catch { /* use defaults */ }
-  const v = { ...defaultsFor(t), ...saved };
-  return [
-    `Build a responsive "${t.name}" website hero with React and Three.js.`,
-    `Category: ${categoryOf(t)}. Layout: ${t.layout}.`,
-    'Page text:', ...Object.keys(t.text).map((k) => `- ${k}: ${v[k]}`),
-    '3D scene settings:', ...t.controls.map((c) => `- ${c.label}: ${v[c.key]}`),
-    'Text position and motion:', ...TEXT_CONTROLS.flatMap(([, list]) => list).map((c) => `- ${c.label}: ${v[c.key]}`),
-    'Let the visitor drag to rotate the 3D object, and respect reduced-motion preferences.',
-  ].join('\n');
-}
 
 function Card({ template: t }) {
   const [status, setStatus] = useState('Copy prompt');

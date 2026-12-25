@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import './bar.css';
+import ShareButtons from './components/ShareButtons';
 import Editor from './components/Editor';
 import AuthModal from './components/AuthModal';
 import { fetchMe } from './api/client';
@@ -33,7 +35,8 @@ export default function App() {
           <input type="search" placeholder="Search templates" aria-label="Search templates"
             value={query} onChange={(e) => setQuery(e.target.value)} />
         )}
-        <button type="button" onClick={user ? signOut : () => setAuthOpen(true)}>{user ? 'Sign out' : 'Sign up or sign in'}</button>
+        <button type="button" onClick={user ? signOut : () => setAuthOpen(true)}>{user ? 'Sign out' : 'Sign in'}</button>
+        {template && <ShareButtons key={template.id} template={template} />}
       </header>
       {template ? <Editor key={template.id} template={template} /> : <Gallery query={query} />}
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} onSuccess={setUser} />

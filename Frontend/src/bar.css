@@ -1,0 +1,7 @@
+.bar .share { margin-left: 0; }
+.bar .share + .share { background: #f4f5f6; color: #090a0c; margin-left: -12px; }
+@media (max-width: 600px) {
+  .bar { gap: 8px; }
+  .bar .share + .share { margin-left: 0; }
+  .bar button { padding: 6px 9px; font-size: 12px; }
+}
