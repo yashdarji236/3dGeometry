@@ -97,7 +97,7 @@ const EXPLODED = [
 ];
 
 TEMPLATES.push(...EXPLODED.map(([id, name, brand, headline, button, shell, accent, background, frame, scale]) => ({
-  id, name, layout: 'framed', frame, ref: 'watch',
+  id, name, layout: 'framed', frame,
   text: { brand, nav: 'Back', headline, body: 'Slide to take it apart.', button },
   controls: [
     color('background', 'Background', background), color('shell', 'Body', shell), color('accent', 'Accent parts', accent),
