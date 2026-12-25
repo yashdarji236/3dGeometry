@@ -72,7 +72,7 @@ export default function Editor({ template }) {
     <main className="editor">
       <section className="canvas">
         <TemplatePreview template={template} values={values} onChange={change} />
-        {showRef && <img className="ref" src={`/refs/${template.id}.jpg`} alt="Reference for this template" />}
+        {showRef && <img className="ref" src={`/refs/${template.ref ?? template.id}.jpg`} alt="Reference for this template" />}
       </section>
       <aside className="panel" onPointerUp={endStep} onBlur={endStep}>
         <div className="panel-head">

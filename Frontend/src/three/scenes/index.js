@@ -3,5 +3,11 @@ import dune from './dune';
 import reactor from './reactor';
 import watch from './watch';
 import bloom from './bloom';
+import exploded from './exploded';
 
-export const SCENES = { earbuds, dune, reactor, watch, bloom };
+const products = ['lens', 'headphones', 'phone', 'speaker', 'pen', 'keyswitch', 'grinder', 'bulb', 'wheel', 'drone'];
+
+export const SCENES = {
+  earbuds, dune, reactor, watch, bloom,
+  ...Object.fromEntries(products.map((name) => [name, exploded(name)])),
+};

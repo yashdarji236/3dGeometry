@@ -81,6 +81,31 @@ export const TEMPLATES = [
   },
 ];
 
+// Exploded-view product pages:
+// id, name, brand, headline, button, shell, accent, background, frame, size
+const EXPLODED = [
+  ['lens', 'Camera lens teardown', 'Aperture', 'Every element, in focus', 'See the optics', '#565d68', '#e0663c', '#040405', '#8f8a86', 0.72],
+  ['headphones', 'Headphone layers', 'Halden', 'Built around your ears', 'Hear it first', '#9aa4b5', '#e8975a', '#06070b', '#7d8494', 0.68],
+  ['phone', 'Smartphone anatomy', 'Nova', 'Thin outside, dense inside', 'Pre-order', '#6c73a8', '#4fd1c5', '#030309', '#8b88a3', 0.72],
+  ['speaker', 'Speaker driver stack', 'Basso', 'Where the low end lives', 'Listen now', '#4c5a54', '#d8b26a', '#030504', '#848f86', 0.65],
+  ['pen', 'Fountain pen', 'Quill & Co', 'Assembled by hand', 'Choose a nib', '#27407a', '#e2b866', '#05060a', '#a2947f', 0.65],
+  ['keyswitch', 'Mechanical key switch', 'Clack', 'The anatomy of a click', 'Shop switches', '#8f93a0', '#ff4f6d', '#07060a', '#9b8d99', 0.65],
+  ['grinder', 'Coffee grinder', 'Burr House', 'Ground with intent', 'Order yours', '#8a5a3c', '#d9a15f', '#070504', '#a08c7a', 0.6],
+  ['bulb', 'Smart light bulb', 'Lumen', 'Light, layer by layer', 'Explore colors', '#b9bec9', '#ffb347', '#050403', '#958b7d', 0.62],
+  ['wheel', 'Performance wheel', 'Apex', 'Engineered for the corner', 'Configure', '#aab0ba', '#e23b32', '#050505', '#8c8c90', 0.65],
+  ['drone', 'Camera drone', 'Skyline', 'Ready to lift off', 'Meet the drone', '#c9cdd4', '#3d8bff', '#03060c', '#8392a6', 0.6],
+];
+
+TEMPLATES.push(...EXPLODED.map(([id, name, brand, headline, button, shell, accent, background, frame, scale]) => ({
+  id, name, layout: 'framed', frame, ref: 'watch',
+  text: { brand, nav: 'Back', headline, body: 'Slide to take it apart.', button },
+  controls: [
+    color('background', 'Background', background), color('shell', 'Body', shell), color('accent', 'Accent parts', accent),
+    range('roughness', 'Body roughness', 0.22, 0, 1), range('explode', 'Take apart', 0.8, 0, 1.2, 0.01, true),
+    ...common({ scale, posY: 0.35, glow: ['phone', 'keyswitch'].includes(id) ? 0.02 : 0.12 }),
+  ],
+})));
+
 export const defaultsFor = (t) => ({
   ...t.text,
   ...Object.fromEntries(t.controls.map((c) => [c.key, c.value])),
