@@ -1,99 +1,10 @@
 const { isDBConnected } = require('../bd_config/db');
-const Component3D = require('../model/Component3D');
 const SavedPreset = require('../model/SavedPreset');
 const Project = require('../model/Project');
-const { shapesCatalog } = require('../data/shapesCatalog');
 const { PLANS } = require('./billingController');
 
 const memoryPresets = [];
 const memoryProjects = [];
-const memoryCatalog = shapesCatalog.map((item) => ({ ...item }));
-
-async function seedCatalogIfNeeded() {
-  if (!isDBConnected()) return;
-  try {
-    const catalogIds = shapesCatalog.map((item) => item.id);
-    const catalogSlugs = shapesCatalog.map((item) => item.slug);
-
-    // Upsert the active starter catalog and remove only obsolete catalog entries.
-    // This avoids wiping unrelated/custom records from the collection.
-    await Component3D.bulkWrite(
-      shapesCatalog.map((item) => ({
-        updateOne: {
-          filter: { slug: item.slug },
-          update: { $set: item },
-          upsert: true,
-        },
-      }))
-    );
-    await Component3D.deleteMany({ category: { $in: ['Interactive 3D Environments', 'Procedural Art & Generative Design', 'Advanced Motion Experiences', 'Premium 3D Product Experiences', 'Experimental Web Visuals'] }, slug: { $nin: catalogSlugs } });
-    console.log(`Synced ${shapesCatalog.length} starter GeoKit templates into MongoDB.`);
-  } catch (err) {
-    console.error('Seed error:', err.message);
-  }
-}
-
-async function listComponents(req, res) {
-  try {
-    const {
-      search = '',
-      category = 'All',
-      difficulty = 'all',
-      tier = 'all',
-      featured = 'all',
-    } = req.query;
-    const q = search.trim().toLowerCase();
-
-    const source = isDBConnected() ? await Component3D.find({}).sort({ id: 1 }).lean() : memoryCatalog;
-
-    const filtered = source.filter((item) => {
-      if (category && category !== 'All' && item.category !== category) return false;
-      if (difficulty && difficulty !== 'all' && item.difficulty !== difficulty) return false;
-      if (tier && tier !== 'all' && item.subscriptionTier !== tier) return false;
-      if (featured === 'true' && !item.featured) return false;
-      if (q) {
-        const hay = `${item.name} ${item.category} ${item.subCategory || ''} ${item.geometryType} ${(item.tags || []).join(' ')}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    return res.json({ total: filtered.length, items: filtered });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-}
-
-async function getCategories(req, res) {
-  try {
-    const source = isDBConnected() ? await Component3D.find({}, 'category').lean() : memoryCatalog;
-    const counts = {};
-    for (const item of source) {
-      counts[item.category] = (counts[item.category] || 0) + 1;
-    }
-    const categories = Object.entries(counts).map(([name, count]) => ({ name, count }));
-    return res.json({ totalShapes: source.length, categories });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-}
-
-async function getComponentBySlug(req, res) {
-  try {
-    const { slug } = req.params;
-    const item = isDBConnected()
-      ? await Component3D.findOne({ slug }).lean()
-      : memoryCatalog.find((c) => c.slug === slug);
-
-    if (!item) return res.status(404).json({ error: 'Component not found' });
-
-    const locked = item.subscriptionTier === 'pro' && req.effectiveTier !== 'pro';
-    return res.json({ ...item, locked });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-}
-
 // Projects
 async function listProjects(req, res) {
   try {
@@ -276,10 +187,6 @@ async function deletePreset(req, res) {
 }
 
 module.exports = {
-  seedCatalogIfNeeded,
-  listComponents,
-  getCategories,
-  getComponentBySlug,
   listProjects,
   createProject,
   listPresets,

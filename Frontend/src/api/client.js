@@ -24,25 +24,6 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
-// Catalog
-export function fetchComponents({ search = '', category = 'All', difficulty = 'all', tier = 'all', featured = 'all' } = {}) {
-  const params = new URLSearchParams();
-  if (search) params.set('search', search);
-  if (category && category !== 'All') params.set('category', category);
-  if (difficulty && difficulty !== 'all') params.set('difficulty', difficulty);
-  if (tier && tier !== 'all') params.set('tier', tier);
-  if (featured && featured !== 'all') params.set('featured', featured);
-  return apiRequest(`/components?${params.toString()}`);
-}
-
-export function fetchCategories() {
-  return apiRequest('/categories');
-}
-
-export function fetchComponentBySlug(slug) {
-  return apiRequest(`/components/${slug}`);
-}
-
 // Auth
 export function registerUser(payload) {
   return apiRequest('/auth/register', { method: 'POST', body: JSON.stringify(payload) });
@@ -54,10 +35,6 @@ export function loginUser(payload) {
 
 export function fetchMe() {
   return apiRequest('/auth/me');
-}
-
-export function toggleFavorite(slug) {
-  return apiRequest(`/auth/favorites/${slug}`, { method: 'POST' });
 }
 
 // Projects & Presets

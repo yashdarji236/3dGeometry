@@ -1,8 +1,5 @@
 const express = require('express');
 const {
-  listComponents,
-  getCategories,
-  getComponentBySlug,
   listProjects,
   createProject,
   listPresets,
@@ -16,11 +13,6 @@ const { getBillingStatus, createCheckoutSession, cancelSubscription } = require(
 const { requireAuth, optionalAuth } = require('../middleware/authMiddleware');
 
 const router = express.Router();
-
-// Public / optionalAuth Geometry Catalog
-router.get('/components', optionalAuth, listComponents);
-router.get('/categories', getCategories);
-router.get('/components/:slug', optionalAuth, getComponentBySlug);
 
 // Authentication
 router.post('/auth/register', register);

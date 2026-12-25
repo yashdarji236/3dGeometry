@@ -2,7 +2,6 @@ const express = require('express');
 const cors = require('cors');
 const componentRoutes = require('./router/componentRoutes');
 const { isDBConnected } = require('./bd_config/db');
-const { shapesCatalog } = require('./data/shapesCatalog');
 
 const app = express();
 
@@ -13,7 +12,6 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     dbConnected: isDBConnected(),
-    totalCatalogShapes: shapesCatalog.length,
   });
 });
 
