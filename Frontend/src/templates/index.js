@@ -121,14 +121,32 @@ const PORTFOLIO = [
   ['pages', 'Writer manuscript', 'split', 'Sara Bell', 'Words with a pulse', 'Writer and editor for magazines, books and brands.', 'Read samples', '#15121b', '#f4efe3', '#6d5a8c', [20, 8, 40, 1], { posX: 1.6, scale: 0.85 }],
 ];
 
-TEMPLATES.push(...PORTFOLIO.map(([id, name, layout, brand, headline, body, button, background, primary, accent, [d, min, max, step], place]) => ({
-  id, name, layout, category: 'Portfolio',
-  text: { brand, nav: 'Work, About, Contact', headline, body, button },
+const scenePage = (category, nav) => ([id, name, layout, brand, headline, body, button, background, primary, accent, [d, min, max, step], place]) => ({
+  id, name, layout, category,
+  text: { brand, nav, headline, body, button },
   controls: [
     color('background', 'Background', background), color('primary', 'Main color', primary), color('accent', 'Accent', accent),
     range('detail', 'Detail', d, min, max, step), ...common({ glow: 0.03, ...place }),
   ],
-})));
+});
+
+TEMPLATES.push(...PORTFOLIO.map(scenePage('Portfolio', 'Work, About, Contact')));
+
+// 3D showcase pages, in the same column order as PORTFOLIO
+const SHOWCASE = [
+  ['galaxy', 'Spiral galaxy', 'split', 'Stellar', 'A galaxy in your browser', 'Thousands of stars turning in real time.', 'Explore', '#02030a', '#4361ee', '#ffd6a5', [9000, 2000, 16000, 500], { posX: 1.6, glow: 0.3 }],
+  ['ocean', 'Particle ocean', 'centre', 'TIDE', 'Ride the signal', 'A live wave field built from points.', 'Dive in', '#01060d', '#1e4fd8', '#7ff6e8', [10000, 2500, 20000, 500], { posY: 0.3, glow: 0.2 }],
+  ['blackhole', 'Event horizon', 'poster', 'Horizon', 'Past the point of return', 'An accretion disc of light in motion.', 'Enter', '#010102', '#c1121f', '#ffb703', [55, 20, 90, 5], { posY: 0.8, scale: 0.9, glow: 0.12 }],
+  ['helix', 'Double helix', 'right', 'Genome Lab', 'The code of life', 'A rotating helix for science and health stories.', 'Read more', '#04080c', '#ff5d8f', '#4cc9f0', [30, 14, 48, 2], { posX: -1.6, scale: 0.9 }],
+  ['crystals', 'Crystal cluster', 'minimal', 'Facet', 'Cut from light', 'Faceted gems that catch every angle.', 'View collection', '#07040d', '#7b5cff', '#4deeea', [34, 12, 70, 2], { posX: 1.3, glow: 0.1 }],
+  ['tunnel', 'Neon tunnel', 'panel', 'Warp', 'Keep moving forward', 'An endless flight through neon rings.', 'Launch', '#03010a', '#ff2e9a', '#2de2e6', [34, 12, 60, 2], { glow: 0.06 }],
+  ['liquid', 'Liquid metal', 'split', 'Fluxus', 'Shape without edges', 'A chrome form that never sits still.', 'Watch it flow', '#060608', '#aab4c8', '#ff7a3d', [96, 32, 140, 4], { posX: 1.6, scale: 0.85 }],
+  ['planet', 'Ringed planet', 'right', 'Orbital', 'A new world awaits', 'A planet, its moon and a belt of rocks.', 'Start the tour', '#02040b', '#3f6fb5', '#e9c46a', [1600, 400, 3000, 100], { posX: -1.4, scale: 0.85 }],
+  ['city', 'Night city', 'panel', 'Metro', 'The city never sleeps', 'A skyline with glowing rooftops.', 'See the map', '#030611', '#27345c', '#ffca3a', [144, 64, 324, 4], { posX: 1.4, glow: 0.03 }],
+  ['morph', 'Morphing particles', 'split', 'Shift', 'One form to another', 'Points that flow from sphere to cube.', 'See it change', '#050507', '#f72585', '#4cc9f0', [3500, 1000, 8000, 500], { posX: 1.6, scale: 0.85, glow: 0.3 }],
+];
+
+TEMPLATES.push(...SHOWCASE.map(scenePage('3D showcase', 'Demo, Docs, Contact')));
 
 // Position, look and motion of the text block, shared by every template.
 export const TEXT_CONTROLS = [
