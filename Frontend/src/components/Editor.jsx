@@ -36,6 +36,14 @@ function Control({ control: c, value, onChange }) {
       </label>
     );
   }
+  if (c.type === 'text') {
+    return (
+      <label className="field">
+        <span>{c.label}</span>
+        <input type="text" value={value} onChange={(e) => onChange(c.key, e.target.value)} />
+      </label>
+    );
+  }
   const isColor = c.type === 'color';
   return (
     <label className={`field ${c.type}`}>
@@ -52,6 +60,7 @@ export default function Editor({ template }) {
   // `past` holds earlier versions for Undo; `last` merges one drag or typing run into one step.
   const [state, setState] = useState(() => ({ values: load(template), past: [], last: null }));
   const [tab, setTab] = useState('text');
+  const [replay, setReplay] = useState(0);
   const { values, past } = state;
   const defaults = defaultsFor(template);
 
@@ -86,7 +95,7 @@ export default function Editor({ template }) {
   return (
     <main className="editor">
       <section className="canvas">
-        <TemplatePreview template={template} values={values} onChange={change} onDragEnd={endStep} />
+        <TemplatePreview template={template} values={values} onChange={change} onDragEnd={endStep} replay={replay} />
       </section>
       <aside className="panel" onPointerUp={endStep} onBlur={endStep}>
         <div className="panel-head">
@@ -115,7 +124,9 @@ export default function Editor({ template }) {
           {tab === 'text' && TEXT_CONTROLS.map(([title, list]) => (
             <fieldset key={title}>
               <legend>{title}</legend>
-              {list.map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}
+              {list.filter((c) => c.key !== 'loadingWords' || values.textMotion === 'rotate')
+                .map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}
+              {title === 'Text motion' && <button type="button" onClick={() => setReplay((n) => n + 1)}>Replay animation</button>}
             </fieldset>
           ))}
           {tab === 'text' && <p className="hint">You can also hold the text in the preview and drag it.</p>}

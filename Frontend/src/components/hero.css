@@ -1,0 +1,12 @@
+.layout-hero .tpl-head { margin: 14px auto 0; width: min(78%, 900px); align-items: center; gap: 16px; padding: 8px 8px 8px 18px; border-radius: 6px; background: rgba(255,255,255,0.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 13px; }
+.layout-hero .tpl-head strong { font-size: 18px; font-weight: 500; }
+.tpl-actions { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.tpl-actions b { background: #fff; color: #08080a; border-radius: 4px; padding: 8px 14px; font-weight: 500; }
+.layout-hero .tpl-copy { left: 4.5%; bottom: 6%; max-width: 46%; }
+.layout-hero .tpl-copy h1 { font-size: clamp(30px, 5.2cqw, 76px); line-height: 1.02; letter-spacing: -0.035em; max-width: 12ch; }
+.layout-hero .tpl-copy button { border-radius: 5px; background: #fff; color: #08080a; border-color: #fff; }
+@media (max-width: 800px) {
+  .layout-hero .tpl-head { width: calc(100% - 20px); }
+  .layout-hero .tpl-head nav, .tpl-actions span { display: none; }
+  .layout-hero .tpl-copy { max-width: 90%; }
+}
