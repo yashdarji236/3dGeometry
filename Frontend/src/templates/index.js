@@ -106,9 +106,23 @@ TEMPLATES.push(...EXPLODED.map(([id, name, brand, headline, button, shell, accen
   ],
 })));
 
+// Position, look and motion of the text block, shared by every template.
+export const TEXT_CONTROLS = [
+  ['Text placement', [
+    range('textX', 'Move text left or right', 0, -60, 60, 1),
+    range('textY', 'Move text up or down', 0, -60, 60, 1),
+    range('textSize', 'Text size', 1, 0.6, 1.6, 0.05),
+    color('textColor', 'Text color', '#ffffff'),
+  ]],
+  ['Text motion', [
+    { key: 'textMotion', label: 'Animation', value: 'none', type: 'select', options: [['none', 'None'], ['fade', 'Fade in'], ['rise', 'Slide up'], ['float', 'Float'], ['pulse', 'Pulse']] },
+    range('textSpeed', 'Text motion speed', 1, 0.2, 3, 0.1),
+  ]],
+];
+
 export const defaultsFor = (t) => ({
   ...t.text,
-  ...Object.fromEntries(t.controls.map((c) => [c.key, c.value])),
+  ...Object.fromEntries([...t.controls, ...TEXT_CONTROLS.flatMap(([, list]) => list)].map((c) => [c.key, c.value])),
 });
 
 export const buildKeyFor = (t, v) =>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import TemplatePreview from './TemplatePreview';
-import { defaultsFor } from '../templates';
+import { defaultsFor, TEXT_CONTROLS } from '../templates';
 
 const storageKey = (id) => `geokit_template_${id}`;
 const LABELS = { brand: 'Brand name', nav: 'Menu items', headline: 'Headline', body: 'Description', button: 'Button label' };
@@ -26,11 +26,21 @@ function load(template) {
 }
 
 function Control({ control: c, value, onChange }) {
+  if (c.type === 'select') {
+    return (
+      <label className="field">
+        <span>{c.label}</span>
+        <select value={value} onChange={(e) => onChange(c.key, e.target.value)}>
+          {c.options.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
+    );
+  }
   const isColor = c.type === 'color';
   return (
     <label className={`field ${c.type}`}>
       <span>{c.label}</span>
-      <output>{isColor ? value.toUpperCase() : Number(value.toFixed(2))}</output>
+      <span className="val">{isColor ? value.toUpperCase() : Number(value.toFixed(2))}</span>
       <input type={c.type} min={c.min} max={c.max} step={c.step} value={value}
         onChange={(e) => onChange(c.key, isColor ? e.target.value : Number(e.target.value))} />
     </label>
@@ -55,7 +65,7 @@ export default function Editor({ template }) {
     ? { values: s.past.at(-1), past: s.past.slice(0, -1), last: null } : s));
 
   const tabKeys = tab === 'text'
-    ? Object.keys(template.text)
+    ? [...Object.keys(template.text), ...TEXT_CONTROLS.flatMap(([, list]) => list.map((c) => c.key))]
     : groupsFor(tab, template.controls).flatMap(([, list]) => list.map((c) => c.key));
   const reset = (keys) => setState((s) => ({
     values: { ...s.values, ...Object.fromEntries(keys.map((k) => [k, defaults[k]])) },
@@ -85,7 +95,7 @@ export default function Editor({ template }) {
           ))}
         </div>
         <div className="panel-body" key={tab}>
-          {tab === 'text' ? Object.keys(template.text).map((key) => (
+          {tab === 'text' ? <fieldset><legend>Words</legend>{Object.keys(template.text).map((key) => (
             <label key={key} className="field">
               <span>{LABELS[key]}</span>
               {key === 'body'
@@ -93,7 +103,13 @@ export default function Editor({ template }) {
                 : <input type="text" value={values[key]} onChange={(e) => change(key, e.target.value)} />}
               {key === 'nav' && <small>Separate items with commas.</small>}
             </label>
-          )) : groupsFor(tab, template.controls).map(([title, list]) => (
+          ))}</fieldset> : groupsFor(tab, template.controls).map(([title, list]) => (
+            <fieldset key={title}>
+              <legend>{title}</legend>
+              {list.map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}
+            </fieldset>
+          ))}
+          {tab === 'text' && TEXT_CONTROLS.map(([title, list]) => (
             <fieldset key={title}>
               <legend>{title}</legend>
               {list.map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}

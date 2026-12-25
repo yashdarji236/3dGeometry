@@ -9,7 +9,16 @@ export default function TemplatePreview({ template, values, onChange }) {
         <strong>{values.brand}</strong>
         <nav>{values.nav.split(',').map((n, i) => <span key={i}>{n.trim()}</span>)}</nav>
       </header>
-      <div className="tpl-copy">
+      <div
+        key={`${values.textMotion}-${values.textSpeed}`}
+        className={`tpl-copy motion-${values.textMotion}`}
+        style={{
+          translate: `${values.textX}cqw ${values.textY}cqh`,
+          scale: String(values.textSize),
+          color: values.textColor,
+          animationDuration: `${(['float', 'pulse'].includes(values.textMotion) ? 4 : 1.2) / values.textSpeed}s`,
+        }}
+      >
         <h1>{values.headline}</h1>
         <p>{values.body}</p>
         {template.layout === 'framed' && (
