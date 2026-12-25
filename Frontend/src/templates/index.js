@@ -148,6 +148,29 @@ const SHOWCASE = [
 
 TEMPLATES.push(...SHOWCASE.map(scenePage('3D showcase', 'Demo, Docs, Contact')));
 
+// Product launch pages. These have no detail slider.
+const LAUNCH = [
+  ['smartwatch', 'Smartwatch launch', 'split', 'Pulse', 'Time, reimagined', 'Health, focus and messages on your wrist.', 'Pre-order now', '#05070d', '#aab3c5', '#ff5a36', { posX: 1.6 }],
+  ['can', 'Sparkling drink launch', 'right', 'FIZZ', 'Taste the bright side', 'Real fruit, light bubbles, nothing extra.', 'Find a store', '#1a0614', '#ff3d7f', '#ffd23f', { posX: -1.5 }],
+  ['sunglasses', 'Eyewear drop', 'poster', 'Sol', 'See summer differently', 'Light frames with tinted lenses.', 'Shop the drop', '#120c08', '#2b2b30', '#e8a23a', { posY: 0.7, scale: 0.9 }],
+  ['serum', 'Skincare serum', 'split', 'Dewlab', 'Glow, bottled', 'A daily serum for calm, hydrated skin.', 'Try it today', '#10201c', '#d8f3dc', '#74c69d', { posX: 1.6, scale: 0.85 }],
+  ['headset', 'VR headset reveal', 'centre', 'VANTA', 'Step inside', 'A headset made for long, comfortable sessions.', 'Join the waitlist', '#070414', '#d5d8e6', '#8b5cf6', { posY: 0.6, scale: 0.85 }],
+  ['controller', 'Game controller', 'minimal', 'Rumble', 'Take control', 'Precise sticks and a shape that fits.', 'Order yours', '#030a12', '#e7ecf2', '#00d1ff', { posX: 1.3, scale: 0.85 }],
+  ['smartspeaker', 'Smart speaker', 'right', 'Echoic', 'Fill the room', 'Rich sound from a compact speaker.', 'Hear it', '#0c0a09', '#8d8178', '#ffb86b', { posX: -1.5 }],
+  ['lamp', 'Designer desk lamp', 'split', 'Lumo', 'Light where you need it', 'A desk lamp with a warm, focused beam.', 'Buy the lamp', '#0e1116', '#3d5a80', '#ee9b5a', { posX: 1.7 }],
+  ['bottle', 'Insulated bottle', 'panel', 'Ridge', 'Cold all day', 'Steel bottle for trails, desks and commutes.', 'Pick a color', '#06140f', '#2f7d5b', '#f4a261', { posX: 1.2, scale: 0.85 }],
+  ['lipstick', 'Lipstick collection', 'right', 'Rouge', 'Your new signature', 'A soft matte shade with lasting color.', 'Shop shades', '#14060a', '#c9a46a', '#c81d4e', { posX: -1.5 }],
+];
+
+TEMPLATES.push(...LAUNCH.map(([id, name, layout, brand, headline, body, button, background, primary, accent, place]) => ({
+  id, name, layout, category: 'Product launch',
+  text: { brand, nav: 'Features, Specs, Buy', headline, body, button },
+  controls: [
+    color('background', 'Background', background), color('primary', 'Product color', primary), color('accent', 'Accent', accent),
+    ...common({ glow: 0.03, ...place }),
+  ],
+})));
+
 // Position, look and motion of the text block, shared by every template.
 export const TEXT_CONTROLS = [
   ['Text placement', [
