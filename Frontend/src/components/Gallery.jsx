@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TEMPLATES, TEXT_CONTROLS, defaultsFor } from '../templates';
 
 const CATEGORY = { earbuds: 'Product launch', dune: 'Product launch', reactor: '3D showcase', bloom: 'Portfolio' };
-const categoryOf = (t) => CATEGORY[t.id] ?? 'Exploded view';
+const categoryOf = (t) => t.category ?? CATEGORY[t.id] ?? 'Exploded view';
 const CATEGORIES = ['All', ...new Set(TEMPLATES.map(categoryOf))];
 const SORTS = {
   Featured: (list) => list,

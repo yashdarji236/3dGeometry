@@ -106,6 +106,30 @@ TEMPLATES.push(...EXPLODED.map(([id, name, brand, headline, button, shell, accen
   ],
 })));
 
+// Portfolio pages:
+// id, name, layout, brand, headline, description, button, background, primary, accent, [detail, min, max, step], extra placement
+const PORTFOLIO = [
+  ['ribbons', 'Visual designer ribbons', 'split', 'Mira Shah', 'Design that moves', 'Brand identity and art direction for thoughtful teams.', 'View my work', '#050705', '#3f7a45', '#d9e6a8', [22, 8, 36, 1], { posX: 1.6, scale: 0.85 }],
+  ['lattice', 'Architect studio', 'poster', 'Studio Arc', 'Spaces shaped by light', 'Architecture and interiors, from first sketch to handover.', 'See projects', '#08080a', '#e8e1d5', '#b9a58a', [60, 25, 100, 5], { posY: 0.2, scale: 0.85 }],
+  ['knot', '3D artist particles', 'right', 'Kenji Ito', '3D artist and animator', 'Simulation, motion and sculpture for screen and stage.', 'Watch the reel', '#020303', '#2bb3b1', '#ff5349', [130, 50, 200, 10], { posX: -1.5, scale: 0.85 }],
+  ['cubes', 'Developer blocks', 'split', 'Dev Patel', 'I build for the web', 'Full-stack developer focused on fast, friendly products.', 'Browse code', '#070a14', '#4cc9f0', '#f72585', [45, 15, 100, 5], { posX: 1.6, scale: 0.85 }],
+  ['frames', 'Photographer carousel', 'centre', 'LENA ROY', 'Stories in still frames', 'Portraits, travel and editorial photography.', 'Open gallery', '#0d0b0a', '#f1ece4', '#b5543a', [8, 4, 12, 1], { posY: 0.7, scale: 0.85 }],
+  ['spectrum', 'Music producer', 'minimal', 'NOVAK', 'Producer and sound designer', 'Scores and sonic identities for film and games.', 'Play the latest', '#08030f', '#9d5cff', '#39e6c3', [96, 40, 160, 4], { posX: 1.9, posY: 0.3, scale: 0.75, glow: 0.25 }],
+  ['voxels', 'Game developer island', 'right', 'Pixel Forge', 'Worlds worth exploring', 'Indie game developer crafting small, rich adventures.', 'Play a demo', '#0b1026', '#2f9e7e', '#ffd166', [196, 64, 400, 4], { posX: -1.5, scale: 0.85, glow: 0 }],
+  ['network', 'Data scientist network', 'panel', 'Dr. Amara Okafor', 'Finding signal in noise', 'Machine learning research and data storytelling.', 'Read the research', '#030a10', '#3a86ff', '#7ef9ff', [90, 40, 160, 5], { posX: 1.3, glow: 0.2 }],
+  ['gyro', 'Product engineer gyroscope', 'minimal', 'Arjun Mehta', 'Product engineer', 'Hardware and software, designed to work as one.', 'Case studies', '#0a0908', '#c9a46a', '#d7dbe2', [6, 3, 10, 1], { posX: 1.4 }],
+  ['pages', 'Writer manuscript', 'split', 'Sara Bell', 'Words with a pulse', 'Writer and editor for magazines, books and brands.', 'Read samples', '#15121b', '#f4efe3', '#6d5a8c', [20, 8, 40, 1], { posX: 1.6, scale: 0.85 }],
+];
+
+TEMPLATES.push(...PORTFOLIO.map(([id, name, layout, brand, headline, body, button, background, primary, accent, [d, min, max, step], place]) => ({
+  id, name, layout, category: 'Portfolio',
+  text: { brand, nav: 'Work, About, Contact', headline, body, button },
+  controls: [
+    color('background', 'Background', background), color('primary', 'Main color', primary), color('accent', 'Accent', accent),
+    range('detail', 'Detail', d, min, max, step), ...common({ glow: 0.03, ...place }),
+  ],
+})));
+
 // Position, look and motion of the text block, shared by every template.
 export const TEXT_CONTROLS = [
   ['Text placement', [
