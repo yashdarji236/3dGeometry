@@ -12,28 +12,8 @@ import { fetchCategories, fetchComponents, fetchMe, toggleFavorite } from './api
 const FIVE_COLLECTIONS = [
   {
     num: '01',
-    name: 'Interactive 3D Environments',
-    desc: 'Immersive spatial worlds, instanced constellations, tunnels, and atmospheric terrains for hero sections.',
-  },
-  {
-    num: '02',
-    name: 'Procedural Art & Generative Design',
-    desc: 'Toroidal voxel swarms, nested contour ribbons, cellular vaults, and recursive fractals.',
-  },
-  {
-    num: '03',
-    name: 'Advanced Motion Experiences',
-    desc: 'Scroll-driven helices, real-time morphing cores, pointer-reactive monoliths, and kinetic wireframes.',
-  },
-  {
-    num: '04',
-    name: 'Premium 3D Product Experiences',
-    desc: 'Exploded-view hardware assemblies, acoustic particle halos, and studio glass product stages.',
-  },
-  {
-    num: '05',
-    name: 'Experimental Web Visuals',
-    desc: 'Custom GLSL liquid shaders, chromatic wave ripples, curl particle flows, and abstract portals.',
+    name: 'Reference-Inspired 3D Templates',
+    desc: 'Five carefully selected visual compositions inspired by the artwork in the repository ref folder.',
   },
 ];
 
