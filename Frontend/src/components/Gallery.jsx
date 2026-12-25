@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TEMPLATES, defaultsFor } from '../templates';
+import { TEMPLATES, TEXT_CONTROLS, defaultsFor } from '../templates';
 
 const CATEGORY = { earbuds: 'Product launch', dune: 'Product launch', reactor: '3D showcase', bloom: 'Portfolio' };
 const categoryOf = (t) => CATEGORY[t.id] ?? 'Exploded view';
@@ -20,6 +20,7 @@ function promptFor(t) {
     `Category: ${categoryOf(t)}. Layout: ${t.layout}.`,
     'Page text:', ...Object.keys(t.text).map((k) => `- ${k}: ${v[k]}`),
     '3D scene settings:', ...t.controls.map((c) => `- ${c.label}: ${v[c.key]}`),
+    'Text position and motion:', ...TEXT_CONTROLS.flatMap(([, list]) => list).map((c) => `- ${c.label}: ${v[c.key]}`),
     'Let the visitor drag to rotate the 3D object, and respect reduced-motion preferences.',
   ].join('\n');
 }
