@@ -3,7 +3,19 @@ import TemplatePreview from './TemplatePreview';
 import { defaultsFor } from '../templates';
 
 const storageKey = (id) => `geokit_template_${id}`;
-const LABELS = { brand: 'Brand', nav: 'Menu items (comma separated)', headline: 'Headline', body: 'Description', button: 'Button' };
+const LABELS = { brand: 'Brand name', nav: 'Menu items', headline: 'Headline', body: 'Description', button: 'Button label' };
+const PLACEMENT = ['scale', 'posX', 'posY'];
+const EFFECTS = ['speed', 'glow'];
+const TABS = [['text', 'Text'], ['object', '3D object'], ['scene', 'Position & motion']];
+
+// Which controls each tab shows, split into titled groups.
+function groupsFor(tab, controls) {
+  const common = [...PLACEMENT, ...EFFECTS];
+  const groups = tab === 'object'
+    ? [['Colors', (c) => c.type === 'color'], ['Shape and material', (c) => c.type === 'range' && !common.includes(c.key)]]
+    : [['Placement', (c) => PLACEMENT.includes(c.key)], ['Motion and light', (c) => EFFECTS.includes(c.key)]];
+  return groups.map(([title, match]) => [title, controls.filter(match)]).filter(([, list]) => list.length);
+}
 
 function load(template) {
   try {
@@ -13,11 +25,44 @@ function load(template) {
   }
 }
 
+function Control({ control: c, value, onChange }) {
+  const isColor = c.type === 'color';
+  return (
+    <label className={`field ${c.type}`}>
+      <span>{c.label}</span>
+      <output>{isColor ? value.toUpperCase() : Number(value.toFixed(2))}</output>
+      <input type={c.type} min={c.min} max={c.max} step={c.step} value={value}
+        onChange={(e) => onChange(c.key, isColor ? e.target.value : Number(e.target.value))} />
+    </label>
+  );
+}
+
 export default function Editor({ template }) {
-  const [values, setValues] = useState(() => load(template));
-  const [tab, setTab] = useState('object');
+  // `past` holds earlier versions for Undo; `last` merges one drag or typing run into one step.
+  const [state, setState] = useState(() => ({ values: load(template), past: [], last: null }));
+  const [tab, setTab] = useState('text');
   const [showRef, setShowRef] = useState(false);
-  const change = (key, value) => setValues((v) => ({ ...v, [key]: value }));
+  const { values, past } = state;
+  const defaults = defaultsFor(template);
+
+  const change = (key, value) => setState((s) => ({
+    values: { ...s.values, [key]: value },
+    past: s.last === key ? s.past : [...s.past.slice(-49), s.values],
+    last: key,
+  }));
+  const endStep = () => setState((s) => ({ ...s, last: null }));
+  const undo = () => setState((s) => (s.past.length
+    ? { values: s.past.at(-1), past: s.past.slice(0, -1), last: null } : s));
+
+  const tabKeys = tab === 'text'
+    ? Object.keys(template.text)
+    : groupsFor(tab, template.controls).flatMap(([, list]) => list.map((c) => c.key));
+  const reset = (keys) => setState((s) => ({
+    values: { ...s.values, ...Object.fromEntries(keys.map((k) => [k, defaults[k]])) },
+    past: [...s.past.slice(-49), s.values],
+    last: null,
+  }));
+  const isChanged = (keys) => keys.some((k) => values[k] !== defaults[k]);
 
   useEffect(() => {
     try { localStorage.setItem(storageKey(template.id), JSON.stringify(values)); } catch { /* storage full or blocked */ }
@@ -29,26 +74,38 @@ export default function Editor({ template }) {
         <TemplatePreview template={template} values={values} onChange={change} />
         {showRef && <img className="ref" src={`/refs/${template.id}.jpg`} alt="Reference for this template" />}
       </section>
-      <aside className="panel">
-        <h2>{template.name}</h2>
-        <div className="tabs">
-          <button type="button" aria-pressed={tab === 'object'} onClick={() => setTab('object')}>3D object</button>
-          <button type="button" aria-pressed={tab === 'text'} onClick={() => setTab('text')}>Page text</button>
+      <aside className="panel" onPointerUp={endStep} onBlur={endStep}>
+        <div className="panel-head">
+          <h2>{template.name}</h2>
+          <button type="button" aria-pressed={showRef} onClick={() => setShowRef((v) => !v)}>Reference</button>
         </div>
-        {tab === 'text'
-          ? Object.keys(template.text).map((key) => (
-            <label key={key}>{LABELS[key]}
-              <textarea rows={key === 'body' ? 3 : 1} value={values[key]} onChange={(e) => change(key, e.target.value)} />
-            </label>
-          ))
-          : template.controls.map((c) => (
-            <label key={c.key} className={c.type}>{c.label}
-              <input type={c.type} min={c.min} max={c.max} step={c.step} value={values[c.key]}
-                onChange={(e) => change(c.key, c.type === 'range' ? Number(e.target.value) : e.target.value)} />
-            </label>
+        <div className="tabs">
+          {TABS.map(([id, label]) => (
+            <button type="button" key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
           ))}
-        <button type="button" onClick={() => setShowRef((s) => !s)}>{showRef ? 'Hide reference' : 'Compare with reference'}</button>
-        <button type="button" onClick={() => setValues(defaultsFor(template))}>Reset template</button>
+        </div>
+        <div className="panel-body" key={tab}>
+          {tab === 'text' ? Object.keys(template.text).map((key) => (
+            <label key={key} className="field">
+              <span>{LABELS[key]}</span>
+              {key === 'body'
+                ? <textarea rows="4" value={values[key]} onChange={(e) => change(key, e.target.value)} />
+                : <input type="text" value={values[key]} onChange={(e) => change(key, e.target.value)} />}
+              {key === 'nav' && <small>Separate items with commas.</small>}
+            </label>
+          )) : groupsFor(tab, template.controls).map(([title, list]) => (
+            <fieldset key={title}>
+              <legend>{title}</legend>
+              {list.map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}
+            </fieldset>
+          ))}
+          {tab === 'scene' && <p className="hint">Drag the object in the preview to rotate it.</p>}
+        </div>
+        <div className="panel-foot">
+          <button type="button" onClick={undo} disabled={!past.length}>Undo</button>
+          <button type="button" onClick={() => reset(tabKeys)} disabled={!isChanged(tabKeys)}>Reset this tab</button>
+          <button type="button" onClick={() => reset(Object.keys(defaults))} disabled={!isChanged(Object.keys(defaults))}>Reset all</button>
+        </div>
       </aside>
     </main>
   );
