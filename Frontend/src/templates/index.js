@@ -115,8 +115,10 @@ export const TEXT_CONTROLS = [
     color('textColor', 'Text color', '#ffffff'),
   ]],
   ['Text motion', [
-    { key: 'textMotion', label: 'Animation', value: 'none', type: 'select', options: [['none', 'None'], ['fade', 'Fade in'], ['rise', 'Slide up'], ['float', 'Float'], ['pulse', 'Pulse']] },
+    { key: 'textMotion', label: 'Animation', value: 'none', type: 'select', options: [['none', 'None'], ['fade', 'Fade in'], ['rise', 'Slide up'], ['float', 'Float'], ['pulse', 'Pulse'], ['letters', 'Letter-by-letter reveal'], ['words', 'Word-by-word reveal'], ['typewriter', 'Typewriter'], ['scramble', 'Text scramble'], ['decode', 'Random character decoding'], ['blur', 'Blur to focus'], ['zoom', 'Fade in with scale'], ['split', 'Split-text reveal'], ['rotate', 'Rotating loading words'], ['counter', 'Percentage counter']] },
     range('textSpeed', 'Text motion speed', 1, 0.2, 3, 0.1),
+    range('textDelay', 'Delay between letters or words', 1, 0.2, 3, 0.1),
+    { key: 'loadingWords', label: 'Rotating words (comma separated)', value: 'Loading, Rendering, Polishing, Ready', type: 'text' },
   ]],
 ];
 

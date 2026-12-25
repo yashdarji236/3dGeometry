@@ -1,12 +1,14 @@
 import { useRef } from 'react';
+import AnimatedText, { Counter, RotatingWords } from './AnimatedText';
 import Stage from '../three/Stage';
 import { buildKeyFor } from '../templates';
 
 const clamp = (n) => Math.round(Math.max(-60, Math.min(60, n)) * 10) / 10;
 const fill = (value, min, max) => ({ '--fill': `${((value - min) / (max - min)) * 100}%` });
 
-export default function TemplatePreview({ template, values, onChange, onDragEnd }) {
+export default function TemplatePreview({ template, values, onChange, onDragEnd, replay }) {
   const drag = useRef(null);
+  const animated = (text) => <AnimatedText text={text} effect={values.textMotion} speed={values.textSpeed} delay={values.textDelay} />;
 
   // Hold the text block with the cursor (or a finger) to move it.
   const start = (e) => {
@@ -42,7 +44,7 @@ export default function TemplatePreview({ template, values, onChange, onDragEnd 
         <nav>{values.nav.split(',').map((n, i) => <span key={i}>{n.trim()}</span>)}</nav>
       </header>
       <div
-        key={`${values.textMotion}-${values.textSpeed}`}
+        key={`${values.textMotion}-${values.textSpeed}-${values.textDelay}-${replay}`}
         className={`tpl-copy motion-${values.textMotion}`}
         onPointerDown={start}
         onPointerMove={move}
@@ -55,8 +57,10 @@ export default function TemplatePreview({ template, values, onChange, onDragEnd 
           animationDuration: `${(['float', 'pulse'].includes(values.textMotion) ? 4 : 1.2) / values.textSpeed}s`,
         }}
       >
-        <h1>{values.headline}</h1>
-        <p>{values.body}</p>
+        {values.textMotion === 'counter' && <Counter speed={values.textSpeed} />}
+        {values.textMotion === 'rotate' && <RotatingWords words={values.loadingWords} speed={values.textSpeed} />}
+        <h1>{animated(values.headline)}</h1>
+        <p>{animated(values.body)}</p>
         {template.layout === 'framed' && (
           <input type="range" aria-label="Take the product apart" min="0" max="1.2" step="0.01"
             value={values.explode} style={fill(values.explode, 0, 1.2)} onChange={(e) => onChange('explode', Number(e.target.value))} />
