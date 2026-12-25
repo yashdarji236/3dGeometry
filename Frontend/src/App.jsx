@@ -12,28 +12,8 @@ import { fetchCategories, fetchComponents, fetchMe, toggleFavorite } from './api
 const FIVE_COLLECTIONS = [
   {
     num: '01',
-    name: 'Interactive 3D Environments',
-    desc: 'Immersive spatial worlds, instanced constellations, tunnels, and atmospheric terrains for hero sections.',
-  },
-  {
-    num: '02',
-    name: 'Procedural Art & Generative Design',
-    desc: 'Toroidal voxel swarms, nested contour ribbons, cellular vaults, and recursive fractals.',
-  },
-  {
-    num: '03',
-    name: 'Advanced Motion Experiences',
-    desc: 'Scroll-driven helices, real-time morphing cores, pointer-reactive monoliths, and kinetic wireframes.',
-  },
-  {
-    num: '04',
-    name: 'Premium 3D Product Experiences',
-    desc: 'Exploded-view hardware assemblies, acoustic particle halos, and studio glass product stages.',
-  },
-  {
-    num: '05',
-    name: 'Experimental Web Visuals',
-    desc: 'Custom GLSL liquid shaders, chromatic wave ripples, curl particle flows, and abstract portals.',
+    name: 'Reference-Inspired 3D Templates',
+    desc: 'Five carefully selected visual compositions inspired by the artwork in the repository ref folder.',
   },
 ];
 
@@ -230,11 +210,11 @@ export default function App() {
                   Websites Deserve More Than Ordinary <span style={{ color: '#C5F36A' }}>Visuals.</span>
                 </h1>
                 <p style={{ color: '#9299A5', fontSize: '16px', lineHeight: 1.6, maxWidth: '520px', margin: '16px 0 26px' }}>
-                  Discover immersive environments, procedural art and interactive visual experiences. Customize them and bring them directly into your next website.
+                  Start with five carefully curated 3D visual directions inspired by the reference artwork. Open a template, customize it, and bring the result into your website.
                 </p>
                 <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                   <button onClick={() => handleNavigate('explore')} className="btn-accent" style={{ padding: '12px 22px', borderRadius: '8px', fontSize: '14px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    Explore Experiences <ArrowRight size={15} />
+                    Explore Templates <ArrowRight size={15} />
                   </button>
                   <button onClick={() => handleNavigate('studio')} className="btn-secondary" style={{ padding: '12px 22px', borderRadius: '8px', fontSize: '14px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                     <Play size={14} /> Open 3D Studio
@@ -245,13 +225,13 @@ export default function App() {
             </div>
           </section>
 
-          {/* 2. Featured Experiences */}
+          {/* 2. Featured Templates */}
           <section style={{ maxWidth: '1440px', margin: '0 auto', padding: '44px 24px 24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '18px' }}>
               <div>
-                <h2 style={{ fontSize: '24px', fontWeight: 700 }}>Featured Experiences</h2>
+                <h2 style={{ fontSize: '24px', fontWeight: 700 }}>Featured Templates</h2>
                 <p style={{ color: '#9299A5', fontSize: '13px', marginTop: '4px' }}>
-                  Interactive Three.js, InstancedMesh, and GLSL shader experiences ready for customization.
+                  Five image-led visual templates. Choose a direction, inspect the reference, then customize the 3D scene.
                 </p>
               </div>
               <button onClick={() => handleNavigate('explore')} style={{ background: 'none', border: 'none', color: '#C5F36A', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
@@ -259,7 +239,7 @@ export default function App() {
               </button>
             </div>
             {loading ? (
-              <div style={{ padding: '40px 0', color: '#9299A5' }}>Loading 3D experiences...</div>
+              <div style={{ padding: '40px 0', color: '#9299A5' }}>Loading reference templates...</div>
             ) : error ? (
               <div style={{ padding: '20px', borderRadius: '8px', background: 'rgba(239,68,68,0.1)', color: '#FCA5A5' }}>{error}</div>
             ) : (
@@ -273,7 +253,7 @@ export default function App() {
 
           {/* 3. Explore 5 Collections */}
           <section style={{ maxWidth: '1440px', margin: '0 auto', padding: '36px 24px' }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '18px' }}>5 Core Experience Collections</h2>
+            <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '18px' }}>Reference Template Collection</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '14px' }}>
               {FIVE_COLLECTIONS.map((col) => (
                 <div
@@ -301,7 +281,7 @@ export default function App() {
               <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '20px' }}>How GeoKit Works</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                 {[
-                  { icon: Layers, title: '1. Discover Experiences', text: 'Browse 20 high-craft WebGL environments, product stages, and GLSL visuals.' },
+                  { icon: Layers, title: '1. Discover Experiences', text: 'Browse Five curated reference-inspired 3D visual templates.' },
                   { icon: Sliders, title: '2. Customize in 3D Studio', text: 'Tune PBR materials, dynamic geometry parameters, lighting, layers, and timeline motion.' },
                   { icon: Sparkles, title: '3. Generate AI Prompts', text: 'Export deterministic prompts tailored for Cursor, Claude Code, Codex, and Antigravity.' },
                   { icon: Code2, title: '4. Export Production Code', text: 'Download React, React Three Fiber, Vanilla Three.js, JSON, or binary .GLB files.' },
@@ -345,10 +325,10 @@ export default function App() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
             <div>
               <h1 style={{ fontSize: '28px', fontWeight: 700 }}>
-                {page === 'collections' ? '5 Experience Collections' : 'Explore 3D Experiences'}
+                {page === 'collections' ? 'Reference Templates' : 'Explore Reference Templates'}
               </h1>
               <p style={{ color: '#9299A5', fontSize: '13px', marginTop: '4px' }}>
-                {filteredShapes.length} interactive WebGL experiences ready to customize and export.
+                {filteredShapes.length} reference-inspired visual templates ready to customize and export.
               </p>
             </div>
 
@@ -422,7 +402,7 @@ export default function App() {
 
           {filteredShapes.length === 0 ? (
             <div style={{ padding: '60px', textAlign: 'center', background: '#15181D', border: '1px solid #292E36', borderRadius: '10px', color: '#9299A5' }}>
-              No experiences match your filters.
+              No templates match your filters.
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(265px, 1fr))', gap: '16px' }}>

@@ -12,9 +12,22 @@ const memoryCatalog = shapesCatalog.map((item) => ({ ...item }));
 async function seedCatalogIfNeeded() {
   if (!isDBConnected()) return;
   try {
-    await Component3D.deleteMany({});
-    await Component3D.insertMany(shapesCatalog);
-    console.log(`Synced ${shapesCatalog.length} GeoKit definitions into MongoDB.`);
+    const catalogIds = shapesCatalog.map((item) => item.id);
+    const catalogSlugs = shapesCatalog.map((item) => item.slug);
+
+    // Upsert the active starter catalog and remove only obsolete catalog entries.
+    // This avoids wiping unrelated/custom records from the collection.
+    await Component3D.bulkWrite(
+      shapesCatalog.map((item) => ({
+        updateOne: {
+          filter: { slug: item.slug },
+          update: { $set: item },
+          upsert: true,
+        },
+      }))
+    );
+    await Component3D.deleteMany({ category: { $in: ['Interactive 3D Environments', 'Procedural Art & Generative Design', 'Advanced Motion Experiences', 'Premium 3D Product Experiences', 'Experimental Web Visuals'] }, slug: { $nin: catalogSlugs } });
+    console.log(`Synced ${shapesCatalog.length} starter GeoKit templates into MongoDB.`);
   } catch (err) {
     console.error('Seed error:', err.message);
   }
