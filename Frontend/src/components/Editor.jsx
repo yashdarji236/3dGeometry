@@ -3,7 +3,7 @@ import TemplatePreview from './TemplatePreview';
 import { defaultsFor, TEXT_CONTROLS } from '../templates';
 
 const storageKey = (id) => `geokit_template_${id}`;
-const LABELS = { brand: 'Brand name', nav: 'Menu items', headline: 'Headline', body: 'Description', button: 'Button label', badge: 'Badge', note: 'Handwritten note', media: 'Photo or video links (comma separated)' };
+const LABELS = { title: 'Artwork headline', quote: 'Testimonial', quote2: 'Second testimonial', author: 'Testimonial author', steps: 'Steps (comma separated)', social: 'Social buttons (comma separated)', art: 'Artwork image link', brand: 'Brand name', nav: 'Menu items', headline: 'Headline', body: 'Description', button: 'Button label', badge: 'Badge', note: 'Handwritten note', media: 'Photo or video links (comma separated)' };
 const PLACEMENT = ['scale', 'posX', 'posY'];
 const EFFECTS = ['speed', 'glow'];
 const TABS = [['text', 'Text'], ['object', '3D object'], ['scene', 'Position & motion']];
@@ -102,7 +102,7 @@ export default function Editor({ template }) {
           <h2>{template.name}</h2>
         </div>
         <div className="tabs">
-          {TABS.map(([id, label]) => (
+          {TABS.filter(([id]) => template.layout !== 'auth' || id !== 'scene').map(([id, label]) => (
             <button type="button" key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>
           ))}
         </div>
@@ -121,7 +121,7 @@ export default function Editor({ template }) {
               {list.map((c) => <Control key={c.key} control={c} value={values[c.key]} onChange={change} />)}
             </fieldset>
           ))}
-          {tab === 'text' && TEXT_CONTROLS.map(([title, list]) => (
+          {tab === 'text' && TEXT_CONTROLS.filter(([title]) => template.layout !== 'auth' || title === 'Text motion').map(([title, list]) => (
             <fieldset key={title}>
               <legend>{title}</legend>
               {list.filter((c) => c.key !== 'loadingWords' || values.textMotion === 'rotate')
@@ -129,7 +129,7 @@ export default function Editor({ template }) {
               {title === 'Text motion' && <button type="button" onClick={() => setReplay((n) => n + 1)}>Replay animation</button>}
             </fieldset>
           ))}
-          {tab === 'text' && <p className="hint">You can also hold the text in the preview and drag it.</p>}
+          {tab === 'text' && template.layout !== 'auth' && <p className="hint">You can also hold the text in the preview and drag it.</p>}
           {tab === 'scene' && <p className="hint">Drag the object in the preview to rotate it.</p>}
         </div>
         <div className="panel-foot">
