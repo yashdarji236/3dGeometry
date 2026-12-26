@@ -1,3 +1,5 @@
+import { AUTH } from './auth';
+
 // One entry per template: page text, then controls for the 3D object inside it.
 // To add a control, add a row here and read `v.<key>` in three/scenes/<id>.js.
 const color = (key, label, value) => ({ key, label, value, type: 'color' });
@@ -214,6 +216,8 @@ TEMPLATES.push(...MEDIA.map(([id, name, brand, badge, headline, body, button, no
     ...common().filter((c) => c.key !== 'glow'),
   ],
 })));
+
+TEMPLATES.push(...AUTH);
 
 // Position, look and motion of the text block, shared by every template.
 export const TEXT_CONTROLS = [

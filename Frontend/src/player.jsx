@@ -5,6 +5,7 @@ import TemplatePreview from './components/TemplatePreview';
 import { TEMPLATES } from './templates';
 import base from './index.css?inline';
 import hero from './components/hero.css?inline';
+import auth from './components/auth.css?inline';
 import media from './components/media.css?inline';
 
 const { id, values: saved } = window.__TEMPLATE__;
@@ -17,6 +18,6 @@ function Player() {
 }
 
 const style = document.createElement('style');
-style.textContent = `${base}\n${hero}\n${media}\nhtml, body, #root { height: 100%; }`;
+style.textContent = `${base}\n${hero}\n${media}\n${auth}\nhtml, body, #root { height: 100%; }`;
 document.head.appendChild(style);
 createRoot(document.getElementById('root')).render(<Player />);

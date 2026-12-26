@@ -1,5 +1,8 @@
 .layout-media { font-family: 'Inter', system-ui, sans-serif; }
-.media { position: absolute; inset: 0; overflow: hidden; perspective: 70cqw; pointer-events: none; }
+.media { position: absolute; inset: 0; overflow: hidden; perspective: 70cqw; cursor: grab; touch-action: pan-y; user-select: none; }
+.media:active { cursor: grabbing; }
+.media-columns { touch-action: none; }
+.media-card > * { pointer-events: none; }
 .media-group { position: absolute; inset: 0; transform-style: preserve-3d; }
 .media-card { position: absolute; left: 50%; top: 50%; width: 14cqw; aspect-ratio: 3 / 4; margin: -9.3cqw 0 0 -7cqw; border-radius: 1.4cqw; overflow: hidden; background: radial-gradient(circle at 70% 25%, hsl(calc(var(--hue) + 50) 95% 82%) 0 11%, transparent 12%), radial-gradient(120% 60% at 20% 100%, hsl(calc(var(--hue) + 160) 45% 32%) 0 55%, transparent 56%), linear-gradient(160deg, hsl(var(--hue) 70% 68%), hsl(calc(var(--hue) + 40) 65% 42%)); box-shadow: 0 1cqw 2.5cqw #0002; }
 .media-card > * { width: 100%; height: 100%; object-fit: cover; }

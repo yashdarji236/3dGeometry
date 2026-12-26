@@ -3,6 +3,7 @@ import AnimatedText, { Counter, RotatingWords } from './AnimatedText';
 import './hero.css';
 import './media.css';
 import MediaStage from './MediaStage';
+import AuthStage from './AuthStage';
 import Stage from '../three/Stage';
 import { buildKeyFor } from '../templates';
 
@@ -38,6 +39,8 @@ export default function TemplatePreview({ template, values, onChange, onDragEnd,
     drag.current = null;
     onDragEnd();
   };
+
+  if (template.layout === 'auth') return <AuthStage template={template} values={values} replay={replay} />;
 
   return (
     <div className={`tpl tpl-${template.id} layout-${template.layout}`} style={{ '--bg': values.background, '--frame': template.frame, '--accent': values.accent, ...(template.layout === 'media' && { background: values.background, color: values.textColor }) }}>
