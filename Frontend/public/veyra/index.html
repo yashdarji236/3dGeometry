@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veyra — Think in light. Ship in days.</title>
+<meta name="description" content="An AI workspace that turns rough ideas into finished design.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Veyra</a>
+  <button class="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn small" href="#pricing">Start free</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <canvas id="light" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Think in light.<br>Ship in days.</h1>
+      <p>Veyra is the AI workspace that turns rough ideas into finished design your whole team can edit.</p>
+      <div class="row"><a class="btn" href="#pricing">Start free</a><a class="btn ghost" href="#how">See how it works</a></div>
+    </div>
+  </section>
+  <div class="wrap app" aria-label="Product preview">
+    <aside><b>Projects</b><span class="on">Launch page</span><span>Mobile app</span><span>Brand kit</span></aside>
+    <div class="board"><div class="prompt">“A pricing page, calm and confident”<em>Generating</em></div><div class="mock"><i></i><i></i><i></i></div></div>
+  </div>
+  <section id="features" class="wrap"><h2>Everything between the idea and the handoff</h2>
+    <div class="bento"><article class="card reveal wide"><h3>Draft from a sentence</h3><p>Describe the screen you need and get an editable first version with your own styles.</p></article><article class="card reveal "><h3>Shared brand kit</h3><p>Colors, type and components stay the same across the team.</p></article><article class="card reveal "><h3>Comments in context</h3><p>Feedback sits on the element it is about.</p></article><article class="card reveal "><h3>Version history</h3><p>Compare any two versions and restore in one click.</p></article><article class="card reveal"><h3>Clean handoff</h3><p>Export tokens, assets and code snippets that developers can use without redrawing anything.</p></article></div>
+  </section>
+  <section id="how" class="wrap"><h2>Three steps, one afternoon</h2>
+    <ol class="steps"><li class="reveal"><h3>Describe</h3><p>Write what you want in plain words.</p></li><li class="reveal"><h3>Refine</h3><p>Adjust layout, copy and color together.</p></li><li class="reveal"><h3>Ship</h3><p>Export and hand off the same day.</p></li></ol>
+  </section>
+  <section id="pricing" class="wrap"><h2>Simple pricing</h2>
+    <div class="toggle"><button aria-pressed="true" data-bill="month">Monthly</button><button aria-pressed="false" data-bill="year">Yearly</button></div>
+    <div class="plans"><article class="card reveal "><h3>Starter</h3><p class="price">$<span data-month="0" data-year="0">0</span><small> per editor / month</small></p><ul><li>3 projects</li><li>1 editor</li><li>Basic export</li></ul><a class="btn ghost" href="#start">Choose Starter</a></article><article class="card reveal hot"><h3>Team</h3><p class="price">$<span data-month="24" data-year="19">24</span><small> per editor / month</small></p><ul><li>Unlimited projects</li><li>Shared brand kit</li><li>Version history</li></ul><a class="btn" href="#start">Choose Team</a></article><article class="card reveal "><h3>Business</h3><p class="price">$<span data-month="59" data-year="49">59</span><small> per editor / month</small></p><ul><li>Single sign-on</li><li>Roles and approvals</li><li>Priority support</li></ul><a class="btn ghost" href="#start">Choose Business</a></article></div>
+  </section>
+  <section class="wrap"><h2>What teams say</h2>
+    <div class="quotes"><figure class="card reveal"><blockquote>Replace this with a real quote from customer 1. Say what changed for them.</blockquote><figcaption>Name, role, company</figcaption></figure><figure class="card reveal"><blockquote>Replace this with a real quote from customer 2. Say what changed for them.</blockquote><figcaption>Name, role, company</figcaption></figure><figure class="card reveal"><blockquote>Replace this with a real quote from customer 3. Say what changed for them.</blockquote><figcaption>Name, role, company</figcaption></figure></div>
+  </section>
+  <section id="faq" class="wrap narrow"><h2>Questions</h2>
+    <details><summary>Can I cancel at any time?</summary><p>Yes. Your plan stays active until the end of the period you paid for.</p></details><details><summary>Do you offer a free plan?</summary><p>Starter is free and does not need a card.</p></details><details><summary>Can I export my work?</summary><p>Yes, as images, design tokens and code snippets.</p></details><details><summary>Is my data private?</summary><p>Add a short, accurate answer about how your product stores and protects data.</p></details>
+  </section>
+  <section id="start" class="wrap cta reveal"><h2>Start with one sentence.</h2><p>Free for your first three projects.</p><a class="btn" href="#top">Start free</a></section>
+</main>
+<footer class="wrap"><span>© 2026 Veyra</span><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Contact</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
