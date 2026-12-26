@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import AnimatedText, { Counter, RotatingWords } from './AnimatedText';
 import './hero.css';
+import './media.css';
+import MediaStage from './MediaStage';
 import Stage from '../three/Stage';
 import { buildKeyFor } from '../templates';
 
@@ -38,11 +40,15 @@ export default function TemplatePreview({ template, values, onChange, onDragEnd,
   };
 
   return (
-    <div className={`tpl tpl-${template.id} layout-${template.layout}`} style={{ '--bg': values.background, '--frame': template.frame }}>
-      <Stage id={template.id} values={values} buildKey={buildKeyFor(template, values)} />
+    <div className={`tpl tpl-${template.id} layout-${template.layout}`} style={{ '--bg': values.background, '--frame': template.frame, '--accent': values.accent, ...(template.layout === 'media' && { background: values.background, color: values.textColor }) }}>
+      {template.layout === 'media'
+        ? <MediaStage design={template.id} values={values} />
+        : <Stage id={template.id} values={values} buildKey={buildKeyFor(template, values)} />}
+      {template.layout === 'media' && values.note && <div className="note">{values.note}</div>}
       <header className="tpl-head">
         <strong>{values.brand}</strong>
         <nav>{values.nav.split(',').map((n, i) => <span key={i}>{n.trim()}</span>)}</nav>
+        {template.layout === 'media' && <div className="tpl-actions"><span>Log in</span><b>Sign up</b></div>}
         {template.layout === 'hero' && <div className="tpl-actions"><span>Login</span><b>{values.button}</b></div>}
       </header>
       <div
@@ -59,6 +65,7 @@ export default function TemplatePreview({ template, values, onChange, onDragEnd,
           animationDuration: `${(['float', 'pulse'].includes(values.textMotion) ? 4 : 1.2) / values.textSpeed}s`,
         }}
       >
+        {template.layout === 'media' && values.badge && <span className="badge">{values.badge}</span>}
         {values.textMotion === 'counter' && <Counter speed={values.textSpeed} />}
         {values.textMotion === 'rotate' && <RotatingWords words={values.loadingWords} speed={values.textSpeed} />}
         <h1>{animated(values.headline)}</h1>
