@@ -3,7 +3,7 @@ import TemplatePreview from './TemplatePreview';
 import { defaultsFor, TEXT_CONTROLS } from '../templates';
 
 const storageKey = (id) => `geokit_template_${id}`;
-const LABELS = { brand: 'Brand name', nav: 'Menu items', headline: 'Headline', body: 'Description', button: 'Button label' };
+const LABELS = { brand: 'Brand name', nav: 'Menu items', headline: 'Headline', body: 'Description', button: 'Button label', badge: 'Badge', note: 'Handwritten note', media: 'Photo or video links (comma separated)' };
 const PLACEMENT = ['scale', 'posX', 'posY'];
 const EFFECTS = ['speed', 'glow'];
 const TABS = [['text', 'Text'], ['object', '3D object'], ['scene', 'Position & motion']];

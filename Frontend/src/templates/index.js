@@ -196,6 +196,25 @@ TEMPLATES.push(...FLOW.map(([id, name, brand, headline, body, button, background
   ],
 })));
 
+// Creator landing pages: moving photo and video cards around a headline.
+// id, name, brand, badge, headline, description, button, note, background, accent, text color
+const MEDIA = [
+  ['arc', 'Curved video strip', 'Reelix', 'Join 8,000 happy creators', 'Turn viewers into fans with short video', 'Our creators script, film and edit clips that move your business forward.', 'Get started', 'Grow your brand', '#f7f2e9', '#ff6f5e', '#141210'],
+  ['fan', 'Fanned photo deck', 'Keepsake', 'New: shared albums', 'Every memory, dealt beautifully', 'Collect the best shots from your crew and share them as one deck.', 'Make your first deck', 'hover-worthy', '#2a1233', '#e8589a', '#fbeef6'],
+  ['columns', 'Scrolling portfolio wall', 'Studio Mosaic', 'Booking for spring', 'Content that keeps scrolling minds still', 'Photography and film for food, travel and lifestyle brands.', 'See the work', 'fresh weekly', '#e6f4ec', '#14795a', '#0f2a20'],
+  ['orbit', 'Creator orbit', 'CircleUp', '120 countries', 'Your people are already here', 'Meet creators, swap ideas and launch campaigns together.', 'Find creators', 'say hi!', '#2438e8', '#ff9d2e', '#ffffff'],
+  ['wall', 'Tilted film wall', 'CUTLINE', 'Editors on demand', 'Raw footage in. Stories out.', 'Send your clips today and get a finished cut back fast.', 'Upload footage', 'no contracts', '#0b0b0c', '#f5d90a', '#ffffff'],
+];
+
+TEMPLATES.push(...MEDIA.map(([id, name, brand, badge, headline, body, button, note, background, accent, ink]) => ({
+  id, name, layout: 'media', category: 'Creator', ink,
+  text: { brand, nav: 'Brands, Creators, Pricing, Contact', badge, headline, body, button, note, media: '' },
+  controls: [
+    color('background', 'Background', background), color('accent', 'Accent', accent),
+    ...common().filter((c) => c.key !== 'glow'),
+  ],
+})));
+
 // Position, look and motion of the text block, shared by every template.
 export const TEXT_CONTROLS = [
   ['Text placement', [
@@ -215,6 +234,7 @@ export const TEXT_CONTROLS = [
 export const defaultsFor = (t) => ({
   ...t.text,
   ...Object.fromEntries([...t.controls, ...TEXT_CONTROLS.flatMap(([, list]) => list)].map((c) => [c.key, c.value])),
+  ...(t.ink && { textColor: t.ink }),
 });
 
 export const buildKeyFor = (t, v) =>

@@ -37,7 +37,7 @@ export async function downloadHtml(t) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Bricolage+Grotesque:wght@700&family=Caveat:wght@600&family=Inter:wght@300;400;500;600;700&display=swap">
 </head>
 <body>
 <div id="root"></div>
