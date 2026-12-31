@@ -276,18 +276,18 @@ export function createLens(host) {
         part.position.z = inspect ? 0 : T.MathUtils.lerp((i - 2) * gap, (i - 2) * spacing - base[i], align);
       });
       root.rotation.set(
-        -0.36 * (1 - move) + (vertical ? -angle : 0),
-        -0.64 * (1 - move) - (vertical ? 0 : angle),
-        -0.23 * (1 - move),
+        -0.28 * (1 - move) + (vertical ? -angle : 0),
+        0.58 * (1 - move) - (vertical ? 0 : angle),
+        0.16 * (1 - move),
         'YXZ',
       );
-      const scale = Math.min(1, a) * (vertical ? 0.34 : 0.54);
+      const scale = Math.min(1, a) * (vertical ? 0.36 : 0.58);
       const fit = ((vertical ? 1 : a) * 0.79) / (2 * gap + 1.22);
       const size = T.MathUtils.lerp(scale, Math.min(fit, vertical ? a * 0.205 : 0.397), spread);
       const pose = portraitPose(a, p);
       const view = inspect ? pose.scale : size;
-      const x = inspect ? pose.x : (vertical ? 0 : a * 0.41) * (1 - move);
-      const y = inspect ? pose.y : (vertical ? 0.39 : 0) * (1 - move) - 0.125 * move * (1 - spread);
+      const x = inspect ? pose.x : (vertical ? 0 : -a * 0.45) * (1 - move);
+      const y = inspect ? pose.y : (vertical ? 0.34 : -0.04) * (1 - move) - 0.125 * move * (1 - spread);
       root.position.set(x / view, y / view, 0);
       // At each integer stop the camera sits just ahead of the next assembly.
       const segment = Math.max(0, p - 3);

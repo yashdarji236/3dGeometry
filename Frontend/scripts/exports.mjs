@@ -82,9 +82,9 @@ for (const view of new Set(Object.values(manifest).map((v) => v.view))) {
     const code = (file === 'src/Site.jsx' ? entry : read(file, 'utf8'))
       .replace(/import\s*['"][^'"]+\.css['"];?/g, '')
       .replace(
-        /import portrait from '.\/photographer.webp\?inline';/,
+        /import portrait from '.\/photographer-clean\.webp\?inline';/,
         "const portrait='data:image/webp;base64," +
-          read('src/components/photographer.webp').toString('base64') +
+          read('src/components/photographer-clean.webp').toString('base64') +
           "';",
       );
     files[file] = strToU8(code);

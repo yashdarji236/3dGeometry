@@ -3,7 +3,7 @@ import { useTemplateScroll, scrollView } from './useTemplateScroll';
 import { destination } from './links';
 import { useEffect, useRef, useState } from 'react';
 import { createLens, portraitPose, ramp } from '../three/iris';
-import portrait from './photographer.webp?inline';
+import portrait from './photographer-clean.webp?inline';
 
 const stops = [0, 1.96, 3, 4, 5, 6, 7, 8.55, 10];
 const navigation = [0, 1, 2, 7, 8];
@@ -23,8 +23,11 @@ const split = (s) => s.split('|').map((x) => x.trim());
 export default function LensStory({ template, values: v }) {
   const root = useRef(),
     stage = useRef(),
+    siteFooter = useRef(),
     api = useRef();
   const [step, setStep] = useState(0);
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
   const names = split(v.parts),
     labels = split(v.items),
     notes = split(v.notes);
@@ -42,10 +45,14 @@ export default function LensStory({ template, values: v }) {
       progress = 0;
     const css = (k, n) => el.style.setProperty('--' + k, n);
     const arrows = Array.from(el.querySelectorAll('.lens-leader'));
+    const storySpan = () => {
+      const fh = siteFooter.current?.offsetHeight || 0;
+      return Math.max(1, el.scrollHeight - fh - el.clientHeight);
+    };
     function draw() {
       frame = 0;
       if (!values) return;
-      progress = (10 * el.scrollTop) / Math.max(1, el.scrollHeight - el.clientHeight);
+      progress = Math.min(10, Math.max(0, (10 * el.scrollTop) / storySpan()));
       const step = stops.reduce(
         (best, n, i) => (Math.abs(n - progress) < Math.abs(stops[best] - progress) ? i : best),
         0,
@@ -65,6 +72,7 @@ export default function LensStory({ template, values: v }) {
       css('expand', ramp(p, 0.65, 1.65) * (1 - ramp(p, 2.05, 2.77)));
       css('slide', (1 - ramp(t, -0.46, -0.06)) * 18 + 'px');
       css('iris', ramp(p, 7.94, 8.34) * (1 - ramp(p, 8.85, 9.16)));
+      css('crimson', ramp(p, 8.88, 9.68) * 100 + '%');
       css('photo', ramp(p, 9.12, 9.87));
       css('caption', ramp(p, 9.57, 10));
       css('visible', (1 - ramp(p, 7.59, 7.84) + ramp(p, 7.85, 8.11)) * (1 - ramp(p, 9.38, 9.99)));
@@ -95,7 +103,7 @@ export default function LensStory({ template, values: v }) {
     }
     function restore() {
       model?.resize(box.clientWidth || 1, box.clientHeight || 1);
-      el.scrollTop = (progress / 10) * (el.scrollHeight - el.clientHeight);
+      el.scrollTop = (progress / 10) * storySpan();
       schedule();
     }
     const observer = new ResizeObserver(restore);
@@ -105,7 +113,7 @@ export default function LensStory({ template, values: v }) {
     api.current = {
       go(i) {
         scrollView(el, {
-          top: (stops[i] / 10) * (el.scrollHeight - el.clientHeight),
+          top: (stops[i] / 10) * storySpan(),
           behavior: reduced.matches ? 'instant' : 'smooth',
         });
       },
@@ -128,6 +136,19 @@ export default function LensStory({ template, values: v }) {
     };
   }, []);
   useEffect(() => api.current.update(v), [v]);
+  const tiltFooter = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    e.currentTarget.style.setProperty('--tilt-x', (0.5 - y) * 7 + 'deg');
+    e.currentTarget.style.setProperty('--tilt-y', (x - 0.5) * 6 + 'deg');
+    e.currentTarget.style.setProperty('--glow-x', x * 100 + '%');
+  };
+  const resetFooter = (e) => {
+    e.currentTarget.style.setProperty('--tilt-x', '0deg');
+    e.currentTarget.style.setProperty('--tilt-y', '0deg');
+    e.currentTarget.style.setProperty('--glow-x', '50%');
+  };
   return (
     <div
       ref={root}
@@ -136,13 +157,24 @@ export default function LensStory({ template, values: v }) {
       aria-label="IRIS 01 optical walkthrough"
       style={{ '--night': v.background, '--light': v.ink, '--accent': v.accent, '--glass': v.coating }}
     >
-      <div className="iris-frame">
+      <div className="iris-frame" data-step={step}>
         <header>
           <strong>
             <i />
             {v.brand}
           </strong>
           <small>{v.badge}</small>
+          <nav className="lens-hero-nav" aria-label="Primary">
+            <button type="button" aria-current={step === 0 ? 'page' : undefined} onClick={() => go(0)}>
+              Home
+            </button>
+            <button
+              type="button"
+              onClick={() => (destination(v.ctaUrl) ? location.assign(destination(v.ctaUrl)) : go(8))}
+            >
+              Contact
+            </button>
+          </nav>
           <ResponsiveNav variant="chapter-links">
             {template.chapters.map((name, i) => (
               <button type="button" key={i} onClick={() => go(navigation[i])}>
@@ -162,11 +194,10 @@ export default function LensStory({ template, values: v }) {
           </div>
           <div className="lens-shade" />
           <div className="iris-copy" inert={step !== 0}>
-            <small>01 / Form</small>
             <h1>{v.headline}</h1>
             <p>{v.body}</p>
-            <button onClick={() => go(1)}>
-              Scroll to explore <b>↓</b>
+            <button type="button" onClick={() => go(1)}>
+              Scroll to explore
             </button>
           </div>
           <div className="lens-map" inert={step !== 1}>
@@ -216,6 +247,114 @@ export default function LensStory({ template, values: v }) {
         </footer>
       </div>
       <div aria-hidden="true" style={{ height: 850 * v.distance + '%' }} />
+      <section ref={siteFooter} className="lens-site-footer" aria-label="Footer">
+        <div className="lens-cta-stage">
+          <div className="lens-cta-card" onPointerMove={tiltFooter} onPointerLeave={resetFooter}>
+            <div className="lens-cta-glow" aria-hidden="true" />
+            <h2>
+              Ready to frame your
+              <br />
+              next cinematic story?
+            </h2>
+            <p>Experience the 35 mm cinema prime built from front element to film plane.</p>
+            <button
+              type="button"
+              className="lens-cta-pill"
+              onClick={() => (destination(v.ctaUrl) ? location.assign(destination(v.ctaUrl)) : go(0))}
+            >
+              {v.button}
+            </button>
+          </div>
+        </div>
+        <div className="lens-footer-grid">
+          <div className="lens-footer-brand">
+            <strong>
+              <i aria-hidden="true" />
+              {v.brand}
+            </strong>
+            <p>Precision cinema optics engineered for storytellers, directors, and creators worldwide.</p>
+          </div>
+          <div>
+            <h3>Sitemap</h3>
+            <ul>
+              {template.chapters.map((name, i) => (
+                <li key={name}>
+                  <button type="button" onClick={() => go(navigation[i])}>
+                    {name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Resources</h3>
+            <ul>
+              <li>
+                <button type="button" onClick={() => go(1)}>
+                  Optical diagram
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => go(7)}>
+                  Nine-blade aperture
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => go(8)}>
+                  Behind the lens
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => (destination(v.ctaUrl) ? location.assign(destination(v.ctaUrl)) : go(0))}
+                >
+                  Contact
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div className="lens-footer-join">
+            <h3>Join us</h3>
+            <div className="lens-socials" aria-label="Social links">
+              {['X', 'IG', 'YT', 'IN'].map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  onClick={() => go(0)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <form
+              className="lens-subscribe"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!email.trim()) return;
+                setSubscribed(true);
+                setEmail('');
+              }}
+            >
+              <input
+                type="email"
+                placeholder={subscribed ? 'Subscribed!' : 'Enter your email'}
+                aria-label="Email address"
+                value={email}
+                onChange={(e) => {
+                  setSubscribed(false);
+                  setEmail(e.target.value);
+                }}
+              />
+              <button type="submit">{subscribed ? 'Done' : 'Subscribe'}</button>
+            </form>
+          </div>
+        </div>
+        <div className="lens-footer-bottom">
+          <small>© {new Date().getFullYear()} {v.brand}. All rights reserved.</small>
+        </div>
+      </section>
     </div>
   );
 }
