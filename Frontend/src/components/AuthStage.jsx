@@ -1,8 +1,22 @@
 import { useTemplateScroll } from './useTemplateScroll';
 import { destination, postTarget } from './links';
-import { useState,useRef } from 'react';
+import { useState, useRef } from 'react';
 import AnimatedText, { Counter, RotatingWords } from './AnimatedText';
 import './auth.css';
+import Sculpture from './Sculpture';
+import './signatures.css';
+const pieces = {
+  portrait: 'shell',
+  steps: 'pleat',
+  showcase: 'prism',
+  journey: 'wave',
+  glass: 'clover',
+  editorial: 'band',
+  sheet: 'bloom',
+  tabs: 'silk',
+  terminal: 'knot',
+  magic: 'vortex',
+};
 
 const FIELDS = {
   email: ['Email', 'email', 'you@example.com'],
@@ -24,13 +38,15 @@ const readable = (hex) => {
 };
 
 export default function AuthStage({ template, values: v, replay, published = false }) {
-  const scroll=useRef(null);
+  const scroll = useRef(null);
   useTemplateScroll(scroll);
   const [show, setShow] = useState(false);
   const [quote, setQuote] = useState(0);
   const [mode, setMode] = useState('Sign in');
   const [sent, setSent] = useState(false);
   const { variant } = template;
+  const back = ['glass', 'tabs', 'magic', 'terminal', 'editorial'].includes(variant);
+  const art = <Sculpture form={pieces[variant]} paint={v.panel} edge={v.accent} speed={0.52} />;
   const fields =
     variant === 'tabs' && mode === 'Sign up' ? ['first', 'last', ...template.fields] : template.fields;
   const steps = list(v.steps);
@@ -49,14 +65,13 @@ export default function AuthStage({ template, values: v, replay, published = fal
         '--panel': v.panel,
       }}
     >
+      {back && art}
       <div className="auth-shell">
         <aside
           className="auth-art"
           style={v.art ? { backgroundImage: `url("${v.art.replace(/"/g, '%22')}")` } : undefined}
         >
-          <i />
-          <i />
-          <i />
+          {!back && !v.art && art}
           <strong className="auth-mark">{v.brand}</strong>
           <div className="auth-story">
             {v.badge && <span className="auth-badge">{v.badge}</span>}

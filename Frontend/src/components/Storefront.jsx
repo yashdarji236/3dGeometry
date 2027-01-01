@@ -1,66 +1,71 @@
 import { useState } from 'react';
+import { ArrowDown, ArrowUpRight, Pause, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { sendReview } from '../api/client';
 import { TEMPLATES } from '../templates';
+import Sculpture from './Sculpture';
 import './storefront.css';
 
-export function Spotlight() {
-  const [after, change] = useState(false);
-  const [play, toggle] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [how, guide] = useState(false);
+const studies = [
+  ['silk', 'Copper silk', '#ff4714', '#ffb176'],
+  ['clover', 'Glacier', '#335aea', '#c6fff4'],
+  ['pleat', 'Petal fold', '#d23269', '#ffd8ca'],
+];
+
+export function Spotlight({ browse }) {
+  const [index, change] = useState(0);
+  const [paused, pause] = useState(false);
+  const [form, title, paint, edge] = studies[index];
   return (
-    <section className="spotlight">
-      <div>
-        <small>INDEPENDENT WEB DESIGN / {TEMPLATES.length} TEMPLATES</small>
+    <section className="showroom" style={{ '--hot': paint }}>
+      <div className="show-copy">
+        <small>
+          <i /> {TEMPLATES.length} editable templates
+        </small>
         <h1>
-          Give your site
+          Websites
           <br />
-          <em>some motion.</em>
+          in <em>motion.</em>
         </h1>
-        <p>Customize interactive 3D scenes and animated pages in your browser. Take the code with you.</p>
-        <div className="spot-actions">
-          <a href="#can">Edit a free template ↗</a>
-          <button onClick={() => guide(!how)} aria-expanded={how}>
-            How it works {how ? '−' : '+'}
+        <p>Pick a 3D scene, tune the motion and make it yours. Export the code for your next site.</p>
+        <div>
+          <button type="button" onClick={browse}>
+            Browse templates <ArrowDown size={17} />
           </button>
+          <a href="#can">
+            Try the editor <ArrowUpRight size={17} />
+          </a>
         </div>
-        {how ? (
-          <ol>
-            <li>Open a template and change its text and colors.</li>
-            <li>Preview on desktop or phone in the editor.</li>
-            <li>Choose Export to get your files. Try a free HTML sample first.</li>
-          </ol>
-        ) : (
-          <p className="offer">
-            $5 once · Lifetime access · <a href="/license.html">Client work included</a>
-          </p>
-        )}
+        <a className="show-offer" href="/license.html">
+          $5 lifetime access · Commercial license included
+        </a>
       </div>
-      <div className="reel-shell">
-        <div className="reel-window">
-          {play ? (
-            <video
-              muted
-              autoPlay
-              loop
-              playsInline
-              poster="/previews/phono.jpg"
-              src="/reels/phono.webm"
-              className={after ? 'remix' : ''}
-            />
-          ) : (
-            <img className={after ? 'remix' : ''} src="/previews/phono.jpg" alt="Phono vinyl template" />
-          )}
-          <button className="reel-pause" onClick={() => toggle(!play)}>
-            {play ? 'Pause' : 'Play'}
+      <div className="show-object">
+        <Sculpture form={form} paint={paint} edge={edge} paused={paused} />
+        <div className="show-caption">
+          <span aria-live="polite">
+            0{index + 1} &nbsp;/&nbsp; {title}
+          </span>
+          <button
+            type="button"
+            aria-label="Previous sculpture"
+            onClick={() => change((index + studies.length - 1) % studies.length)}
+          >
+            <ChevronLeft />
           </button>
-        </div>
-        <div className="reel-controls">
-          <a href="#phono">Phono / Edit ↗</a>
-          <button aria-pressed={!after} onClick={() => change(false)}>
-            Original
+          <button
+            type="button"
+            aria-label="Next sculpture"
+            onClick={() => change((index + 1) % studies.length)}
+          >
+            <ChevronRight />
           </button>
-          <button aria-pressed={after} onClick={() => change(true)}>
-            Remix
+          <button
+            type="button"
+            className="show-pause"
+            aria-label={paused ? 'Play motion' : 'Pause motion'}
+            onClick={() => pause(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
           </button>
         </div>
       </div>

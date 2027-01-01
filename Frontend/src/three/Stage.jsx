@@ -21,7 +21,7 @@ function dispose(root) {
 
 /** Renders one template's 3D object. `values` is read every frame; changing
  *  anything in `buildKey` rebuilds only the scene, not the renderer. */
-export default function Stage({ id, values, buildKey, progress }) {
+export default function Stage({ id, values, buildKey, progress, track }) {
   const host = useRef(null);
   const live = useRef(values);
   const api = useRef(null);
@@ -33,7 +33,14 @@ export default function Stage({ id, values, buildKey, progress }) {
     const el = host.current;
     const flow = FLOW_SCENES.includes(id);
     const product = live.current.explode != null;
-    const renderer = new THREE.WebGLRenderer({ antialias: !flow });
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2', { antialias: !flow });
+    if (!context) {
+      el.style.background =
+        'radial-gradient(ellipse at 69% 42%, ' + live.current.accent + '77, transparent 53%)';
+      return;
+    }
+    const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: !flow });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, flow || product ? 1.25 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     el.appendChild(renderer.domElement);
@@ -116,7 +123,7 @@ export default function Stage({ id, values, buildKey, progress }) {
       last = now;
       const v = live.current;
       // A reduced-motion shader only needs repainting on edits and resize.
-      if ((flow || product) && still && lastStaticFrame === v) return;
+      if (still && lastStaticFrame === v) return;
       lastStaticFrame = still ? v : null;
       if (!still) time += dt * v.speed;
       if (current) {
@@ -125,11 +132,42 @@ export default function Stage({ id, values, buildKey, progress }) {
         const motion = still ? 0 : fraction;
         if (product) {
           const phase = Math.min(1, motion * 1.2);
+          const [turn, bank, zoom] = {
+            watch: [-0.58, 0.22, 0.21],
+            lens: [0.71, -0.15, 0.27],
+            headphones: [-0.6, -0.38, 0.13],
+            phone: [0.68, 0.34, 0.22],
+            speaker: [-0.55, 0.08, 0.26],
+            pen: [0.24, 0.78, 0.16],
+            keyswitch: [0.92, -0.17, 0.3],
+            grinder: [-0.8, 0.17, 0.19],
+            bulb: [0.61, -0.25, 0.16],
+            wheel: [-0.26, 0.88, 0.23],
+            drone: [0.66, -0.4, 0.17],
+          }[id] || [0, 0, 0];
+          const cross = Math.sin(phase * 3 * Math.PI);
+          const approach = Math.sin(phase * 6 * Math.PI) ** 2;
           const fit = Math.min(1, camera.aspect * 1.05);
           current.root.position.set(v.posX, v.posY, Math.sin(phase * Math.PI) * 0.55);
-          current.root.scale.setScalar(v.scale * fit * (1.18 - phase * 0.2));
-          current.root.rotation.set(drag.y, drag.x, 0);
+          current.root.scale.setScalar(v.scale * fit * (1.18 - phase * 0.2 + zoom * approach));
+          current.root.rotation.set(drag.y + 0.16 * cross, drag.x + turn * cross, bank * cross);
           current.update?.(time, { ...v, explode: v.explode * (still ? 0.88 : 0.54 + 0.55 * phase) }, phase);
+        } else if (track) {
+          const k = Math.sin(motion * Math.PI);
+          const sign = v.posX < 0 ? -1 : 1;
+          const [pitch, yaw, depth, roll] = {
+            orbit: [0.26, 4.8, 1.6, 0.26],
+            fold: [-0.7, -2.8, 1.1, -0.72],
+            wave: [0.78, 1.6, 0.8, 0.5],
+            dolly: [-0.2, 0.52, 3.5, -0.3],
+            macro: [0.4, -1.25, 2.7, 0.15],
+          }[track];
+          const lift = Math.sin(2 * Math.PI * motion);
+          const x = v.posX - sign * k * Math.min(4.1, camera.aspect * 2.6);
+          current.root.position.set(narrow ? 0 : x, v.posY + (narrow ? 1.14 : 0) + 0.46 * lift, depth * k);
+          current.root.scale.setScalar(v.scale * (narrow ? Math.max(camera.aspect, 0.49) : 1));
+          current.root.rotation.set(drag.y + pitch * k, drag.x + motion * yaw, roll * lift);
+          current.update?.(time + motion * 3, v, motion);
         } else {
           current.root.position.set(narrow ? 0 : v.posX, v.posY - motion * 0.32, motion * 0.6);
           current.root.scale.setScalar(v.scale * (narrow ? Math.max(camera.aspect, 0.55) : 1));
@@ -157,7 +195,7 @@ export default function Stage({ id, values, buildKey, progress }) {
       renderer.domElement.remove();
       api.current = null;
     };
-  }, [id, progress]);
+  }, [id, progress, track]);
 
   useEffect(() => {
     api.current?.();

@@ -1,0 +1,178 @@
+.kinetic .k-hero {
+  perspective: 1000px;
+}
+.kinetic .k-drawing {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.kinetic .k-copy p,
+.kinetic .k-list p {
+  font-family: manrope, sans-serif;
+}
+.kinetic .k-plate {
+  position: relative;
+}
+.kinetic .k-crop {
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  max-width: 95%;
+  border-top: 1px solid;
+  margin-top: 3cqw;
+  perspective: 760px;
+}
+.k-crop svg {
+  width: 100%;
+  display: block;
+  transform: translateY(-23%) rotateY(calc(24deg - var(--selected) * 14deg))
+    rotate(calc(var(--selected) * 55deg));
+  transition: transform 0.9s cubic-bezier(0.18, 0.83, 0.2, 1);
+}
+.k-strata .k-hero h1,
+.k-strata .k-plate h2 {
+  font-family: cormorant-garamond, Georgia, serif;
+}
+.k-strata .k-drawing {
+  filter: drop-shadow(0 2cqw 1.6cqw #68432747);
+  rotate: y calc(var(--travel-y) * -49deg);
+}
+.k-strata .k-float path {
+  translate: 0 calc(-2.4px * var(--travel-y) * var(--contour));
+}
+.k-strata .k-intro {
+  background: repeating-radial-gradient(ellipse at 79% 40%, transparent 0 3%, #7651380e 3% 3.15%);
+}
+.k-phono .k-hero h1 {
+  font:
+    400 calc(13cqw * var(--size))/0.92 anton,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.k-phono .k-drawing {
+  rotate: y calc(-14deg + var(--travel-y) * 63deg);
+}
+.k-phono .k-drawing > svg {
+  position: relative;
+  translate: calc(8% + var(--travel-y) * 25%) 0;
+  filter: drop-shadow(-0.5cqw 1cqw 0.5cqw #0005);
+}
+.k-sleeve {
+  position: absolute;
+  inset: 1% 15% 1% -12%;
+  background: repeating-linear-gradient(61deg, var(--ink) 0 1.3%, transparent 1.3% 2.2%), var(--sun);
+  transform: rotate(-9deg) translateZ(-10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  overflow: hidden;
+}
+.k-sleeve > * {
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.5em;
+  font-family: jetbrains-mono, sans-serif;
+}
+.k-tessera .k-hero h1 {
+  font-family: archivo-black, sans-serif;
+  font-weight: 400;
+}
+.k-tessera .k-plate {
+  display: grid;
+  grid-template-columns: 1fr 40%;
+  gap: 4cqw;
+  align-items: center;
+  margin-bottom: 4cqw;
+}
+.k-tessera .k-crop {
+  margin: 0;
+  border: 0;
+  border-radius: 1cqw;
+}
+.k-tessera .k-drawing {
+  rotate: x calc(12deg - var(--travel-y) * 65deg);
+  filter: drop-shadow(0 1.15cqw 0 color-mix(in srgb, var(--hot) 55%, var(--ink)));
+}
+.k-parallax-lab .k-hero h1 {
+  font-family: jetbrains-mono, monospace;
+}
+.k-parallax-lab .k-drawing {
+  rotate: z calc(var(--travel-y) * -120deg);
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    color-mix(in srgb, var(--hot) 33%, transparent),
+    transparent 65%
+  );
+  filter: drop-shadow(0 0 0.4cqw color-mix(in srgb, var(--hot) 46%, transparent));
+}
+.k-fleur .k-hero h1,
+.k-fleur .k-plate h2 {
+  font-family: dm-serif-display, serif;
+  letter-spacing: -0.043em;
+}
+.k-fleur .k-drawing {
+  rotate: x calc(12deg + var(--travel-y) * 89deg);
+  scale: calc(1 + var(--travel-y) * 0.48);
+}
+.k-fleur .k-intro {
+  background: radial-gradient(
+    ellipse at 50% 0,
+    color-mix(in srgb, var(--hot) 25%, transparent),
+    transparent 65%
+  );
+}
+.kinetic .k-list button {
+  transition: padding-left 0.28s;
+}
+.kinetic .k-list button[aria-expanded='true'] {
+  padding-left: 1.3cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic .k-copy h1 {
+    animation: k-type 0.8s both;
+  }
+  .kinetic .k-list p {
+    animation: k-type 0.45s both;
+  }
+  @supports (animation-timeline: view()) {
+    .kinetic .k-crop {
+      animation: k-plate both linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes k-type {
+  from {
+    opacity: 0;
+    translate: 0 1.8cqw;
+    clip-path: inset(0 0 98%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes k-plate {
+  from {
+    transform: perspective(780px) rotateX(-65deg);
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic .k-crop svg {
+    transition: none;
+  }
+}
+@container (max-width:620px) {
+  .kinetic .k-hero h1 {
+    font-size: calc(11.6cqw * var(--size));
+  }
+  .kinetic .k-crop {
+    width: 85cqw;
+  }
+  .k-tessera .k-plate {
+    display: block;
+  }
+  .k-phono .k-hero h1 {
+    font-size: 18cqw;
+  }
+}

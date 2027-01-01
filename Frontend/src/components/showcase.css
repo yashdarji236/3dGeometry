@@ -1,0 +1,150 @@
+.product-scroll .product-screen {
+  font-family: manrope, sans-serif;
+}
+.product-scroll .product-screen :is(nav, small, .advance) {
+  font-family: jetbrains-mono, monospace;
+}
+.product-scroll .product-screen .product-model {
+  --beat: calc(1 - var(--reveal, 1));
+  scale: calc(1 + var(--beat) * 0.13);
+  transition: scale 0.16s;
+}
+.product-scroll .product-screen .advance {
+  padding: 0.8em 1.15em;
+  border: 1px solid var(--stroke);
+  transition: background 0.2s;
+}
+.product-scroll .advance:hover {
+  background: color-mix(in srgb, var(--spot) 20%, transparent);
+}
+.product-scroll .part-key {
+  padding-block: 0.7em;
+  border-block: 1px solid var(--stroke);
+}
+.product-scroll .product-model:after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.vela .product-text h1 {
+  font-family: space-grotesk, sans-serif;
+}
+.vela .product-model:after {
+  border-radius: 50%;
+  border: 1px dashed var(--stroke);
+  transform: rotate(var(--orbit)) rotateX(56deg);
+  outline: 1px solid var(--stroke);
+  outline-offset: 2cqw;
+}
+.vela .product-screen .advance {
+  border-radius: 4em;
+}
+.pulsepad .product-screen h1 {
+  font-family: anton, sans-serif;
+  letter-spacing: -0.012em;
+  font-weight: 400;
+}
+.pulsepad .product-model:after {
+  background-image: radial-gradient(var(--stroke) 1px, transparent 1.5px);
+  background-position: 0 calc(var(--phase) * 4cqw);
+  background-size: 1.2cqw 1.2cqw;
+  mask-image: radial-gradient(ellipse, transparent 30%, black 70%);
+}
+.pulsepad .product-screen .advance {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 4px 4px var(--spot);
+}
+.solenne .product-screen h1,
+.solenne .product-screen header strong {
+  font-family: cormorant-garamond, serif;
+  letter-spacing: -0.045em;
+}
+.solenne .product-model:after {
+  background: radial-gradient(ellipse at 50% 32%, var(--spot), transparent 60%);
+  opacity: calc(0.19 + var(--power) * 0.38);
+  filter: blur(12px);
+  scale: calc(0.7 + 0.31 * var(--nightfall));
+}
+.solenne .product-screen .advance {
+  border: 0;
+  border-bottom: 1px solid var(--spot);
+  padding-inline: 0;
+}
+.gimbal .product-screen h1 {
+  font-family: jetbrains-mono, monospace;
+  letter-spacing: -0.07em;
+}
+.gimbal .product-model:after {
+  inset: 9%;
+  border: 2px solid var(--spot);
+  clip-path: polygon(
+    0 0,
+    13% 0,
+    13% 13%,
+    87% 13%,
+    87% 0,
+    100% 0,
+    100% 13%,
+    87% 13%,
+    87% 87%,
+    100% 87%,
+    100% 100%,
+    87% 100%,
+    87% 87%,
+    13% 87%,
+    13% 100%,
+    0 100%,
+    0 87%,
+    13% 87%,
+    13% 13%,
+    0 13%
+  );
+  transform: rotate(calc(var(--phase) * 30deg)) scale(calc(1 - var(--pins) * 0.15));
+  opacity: 0.5;
+}
+.vectorfx .product-screen h1 {
+  font-family: barlow-condensed, Arial;
+  letter-spacing: -0.028em;
+}
+.vectorfx .product-model:after {
+  background: repeating-linear-gradient(115deg, transparent 0 4%, var(--stroke) 4.1% 4.22%);
+  mask-image: linear-gradient(transparent, black, transparent);
+  translate: calc(7% * var(--phase)) 0;
+}
+.vectorfx .product-screen .advance {
+  transform: skew(-9deg);
+  border-left: 4px solid var(--spot);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-scroll .product-screen[data-step] .product-text h1 {
+    animation: showcase-opening 0.8s cubic-bezier(0.18, 0.7, 0.26, 1);
+  }
+  .product-scroll .product-screen .p-pin[aria-pressed='true'] {
+    animation: pin-echo 1.7s ease-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-scroll .product-screen .product-model {
+    scale: 1;
+    transition: none;
+  }
+}
+@keyframes pin-echo {
+  from {
+    box-shadow: 0 0 0 0 var(--spot);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+@keyframes showcase-opening {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -6,6 +6,8 @@ import { useMemo, useEffect, useRef, useState } from 'react';
 import { launchStage } from '../three/launchStage';
 import './launch.css';
 import './directions.css';
+import StagePrint from './StagePrint';
+import './campaign.css';
 import LaunchArt from './LaunchArt';
 import { directions } from '../templates/directions';
 
@@ -97,6 +99,8 @@ export default function LaunchPage({ template, values: v }) {
       const { x, y } = stage?.draw(p, values, angle, media.matches) || { x: 0.5, y: 0.45 };
       el.style.setProperty('--lx', x * 100 + '%');
       el.style.setProperty('--phase', p);
+      el.style.setProperty('--swell', media.matches ? 0 : Math.sin(Math.PI * progress) ** 2);
+      el.style.setProperty('--light', Math.min(1, p / 2));
       el.style.setProperty('--arc', p * 24 + 'deg');
       el.style.setProperty('--drift', Math.sin(p * 1.3) * 6 + '%');
       el.style.setProperty('--ly', y * 100 + '%');
@@ -228,6 +232,7 @@ export default function LaunchPage({ template, values: v }) {
         <article className="launch-stage" data-stop={step} data-demo={demo}>
           {notice && <p role="alert">{notice}</p>}
           <LaunchArt theme={design.theme} brand={v.brand} />
+          <StagePrint theme={design.theme} />
           <div ref={host} className="launch-object" aria-hidden="true" />
           <header>
             <button className="launch-logo" onClick={() => go(0)}>

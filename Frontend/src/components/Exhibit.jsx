@@ -5,6 +5,21 @@ import { scrollView } from './useTemplateScroll';
 import { destination } from './links';
 import { Print } from './MediaStage';
 import './exhibit.css';
+import StagePrint from './StagePrint';
+import './exposure.css';
+const prints = {
+  watch: 'tempo',
+  lens: 'film',
+  headphones: 'sonic',
+  phone: 'matrix',
+  speaker: 'pop',
+  pen: 'press',
+  keyswitch: 'draft',
+  grinder: 'groove',
+  bulb: 'lunar',
+  wheel: 'track',
+  drone: 'portal',
+};
 
 export default function Exhibit({ root, template, v, drag, replay, children }) {
   const creator = template.layout === 'media';
@@ -35,7 +50,10 @@ export default function Exhibit({ root, template, v, drag, replay, children }) {
       <div className="ex-track">
         {!creator && (
           <div className="ex-pin">
-            <div className="ex-object">{children}</div>
+            <div className="ex-object">
+              <StagePrint theme={prints[template.id]} />
+              {children}
+            </div>
           </div>
         )}
         <div className="ex-first">
@@ -92,6 +110,9 @@ export default function Exhibit({ root, template, v, drag, replay, children }) {
             }}
           >
             <div className="ex-print" key={index}>
+              <span className="ex-caption">
+                {v.brand} &nbsp; / &nbsp; {String(index + 1).padStart(2, '0')}
+              </span>
               <Print design={template.id} i={index} src={gallery[index % gallery.length]} />
             </div>
             <div>
@@ -115,6 +136,9 @@ export default function Exhibit({ root, template, v, drag, replay, children }) {
               }}
             >
               <div>
+                <div className="ex-detail-print">
+                  <StagePrint theme={prints[template.id]} />
+                </div>
                 <small>
                   0{i + 1} / 0{labels.length}
                 </small>

@@ -2,10 +2,35 @@ import ResponsiveNav from './ResponsiveNav';
 import { useTemplateScroll, scrollView } from './useTemplateScroll';
 import { destination } from './links';
 import ParticlePage from './ParticlePage';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Workflow from './Workflow';
 import Artwork from './Artwork';
 import './edition.css';
+import Sculpture from './Sculpture';
+import './press.css';
+
+const commissions = {
+  orbit: ['knot', 'space-grotesk'],
+  fold: ['band', 'dm-serif-display'],
+  wave: ['wave', 'cormorant-garamond'],
+  grid: ['prism', 'barlow-condensed'],
+  stack: ['pleat', 'jetbrains-mono'],
+  petal: ['bloom', 'playfair-display'],
+  burst: ['pulse', 'dm-serif-display'],
+  ribbon: ['silk', 'manrope'],
+  peaks: ['wave', 'barlow-condensed'],
+  steps: ['band', 'space-grotesk'],
+  tunnel: ['coil', 'anton'],
+  eclipse: ['shell', 'cormorant-garamond'],
+  dots: ['vortex', 'archivo-black'],
+  type: ['prism', 'anton'],
+  helix: ['vortex', 'playfair-display'],
+  mesh: ['knot', 'jetbrains-mono'],
+  loops: ['clover', 'space-grotesk'],
+  tiles: ['pleat', 'syne'],
+  bars: ['pulse', 'barlow-condensed'],
+  sun: ['shell', 'dm-serif-display'],
+};
 
 export default function Edition(props) {
   return props.template.experience ? <ParticlePage {...props} /> : <OriginalEdition {...props} />;
@@ -13,11 +38,19 @@ export default function Edition(props) {
 
 function OriginalEdition({ template, values: v, mini = false }) {
   const root = useRef(null);
-  useTemplateScroll(root,mini);
+  useTemplateScroll(root, mini);
+  const [form, face] = commissions[template.artwork];
+  const [selection, select] = useState(0);
+  const projects = v.items
+    .split('|')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  const current = projects[selection] ? selection : 0;
   const startup = !mini && template.category === 'SaaS & AI';
   const nav = v.nav.split(',').slice(0, 3);
-  const jump = (i) => scrollView(root.current,{top:root.current.querySelectorAll('section,footer')[i]});
+  const jump = (i) => scrollView(root.current, { top: root.current.querySelectorAll('section,footer')[i] });
   const style = {
+    '--commission': v.font === template.controls.find((c) => c.key === 'font')?.value ? face : undefined,
     background: v.background,
     color: v.ink,
     '--paper': v.background,
@@ -32,6 +65,7 @@ function OriginalEdition({ template, values: v, mini = false }) {
   return (
     <div
       ref={root}
+      data-print={template.artwork}
       style={style}
       className={'edition ' + v.font + (startup ? ' startup' : '') + (mini ? ' mini' : '')}
     >
@@ -61,14 +95,21 @@ function OriginalEdition({ template, values: v, mini = false }) {
             {mini ? (
               <b className="action">{v.button} ↗</b>
             ) : (
-              <button className="action" onClick={() => destination(v.ctaUrl)?location.assign(destination(v.ctaUrl)):jump(0)}>
+              <button
+                className="action"
+                onClick={() => (destination(v.ctaUrl) ? location.assign(destination(v.ctaUrl)) : jump(0))}
+              >
                 {v.button} ↓
               </button>
             )}
           </div>
           <div className="print">
             <div className={mini || !v.speed ? 'still' : v.motion}>
-              <Artwork kind={template.artwork} values={v} />
+              {mini ? (
+                <Artwork kind={template.artwork} values={v} />
+              ) : (
+                <Sculpture form={form} paint={v.accent} edge={v.highlight} speed={v.speed} />
+              )}
             </div>
           </div>
         </div>
@@ -80,20 +121,29 @@ function OriginalEdition({ template, values: v, mini = false }) {
           ) : (
             <section>
               <small>01 / {nav[0]}</small>
-              <div className="entries">
-                {v.items
-                  .split('|')
-                  .filter((x) => x.trim())
-                  .map((item, i) => (
-                    <article key={i}>
+              <div className="folio-index">
+                <div>
+                  {projects.map((item, i) => (
+                    <button type="button" key={i} onClick={() => select(i)} aria-pressed={current === i}>
                       <small>{String(i + 1).padStart(2, '0')}</small>
-                      <h3>{item.trim()}</h3>
-                    </article>
+                      {item}
+                      <span>↗</span>
+                    </button>
                   ))}
+                </div>
+                {projects.length > 0 && (
+                  <figure key={current} style={{ '--turn': current * 36 + 'deg' }}>
+                    <Artwork
+                      kind={template.artwork}
+                      values={current % 2 ? { ...v, accent: v.highlight, highlight: v.accent } : v}
+                    />
+                    <figcaption aria-live="polite">{projects[current]}</figcaption>
+                  </figure>
+                )}
               </div>
             </section>
           )}
-          <section>
+          <section className="press-note">
             <small>02 / {nav[1]}</small>
             <h2>{v.title}</h2>
             <p>{v.story}</p>
@@ -104,7 +154,7 @@ function OriginalEdition({ template, values: v, mini = false }) {
             <a className="action" href={'mailto:' + encodeURIComponent(v.email.trim()).replace(/%40/g, '@')}>
               {v.email} ↗
             </a>
-            <button onClick={() => scrollView(root.current,{top:0})}>Back to top ↑</button>
+            <button onClick={() => scrollView(root.current, { top: 0 })}>Back to top ↑</button>
           </footer>
         </>
       )}

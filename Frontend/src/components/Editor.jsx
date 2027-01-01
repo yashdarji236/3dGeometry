@@ -11,6 +11,7 @@ import { defaultsFor, TEXT_CONTROLS } from '../templates';
 const fileField = (k) => /Data$|Name$|^materials$|^surface$/.test(k);
 const storageKey = (id) => `geokit_template_${id}`;
 const LABELS = {
+  story: 'First chapter text',second: 'Second chapter title',secondBody: 'Second chapter text',
   flavour: 'Label flavour',
   volume: 'Label detail and volume',
   ctaUrl: 'Action URL',

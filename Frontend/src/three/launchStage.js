@@ -217,6 +217,16 @@ export function launchStage(host, id, refresh, report) {
           (1 + hero * (design.scale - 1) * (mobile ? 0.3 : 1)) *
           (id === 'earbuds' ? 0.81 : wide ? 0.9 : 0.94),
       );
+      // Rack in as the copy clears, then settle at a readable product angle.
+      const accent = ['focus', 'depth', 'twist', 'case', 'type', 'spin'].includes(design.movement)
+        ? 0.48
+        : ['pop', 'sweep', 'lap', 'echo', 'page', 'bank', 'bounce'].includes(design.movement)
+          ? 0.27
+          : 0.15;
+      const push = Math.min(1, motion) * accent * (mobile ? 0.56 : 1);
+      pivot.scale.multiplyScalar(1 + push + track(0.045, 0, 0.07, 0.02, 0.06, 0));
+      rim.position.set(2 + 4 * Math.sin(p * 2), 4, -3 + 4 * push);
+      rim.intensity = 2.3 + push * 3;
       pivot.scale.multiply(new T.Vector3(v.widthScale || 1, v.heightScale || 1, v.depthScale || 1));
       const roll = id === 'edition-vinyl' ? p * Math.PI : track(design.roll, 0.04, 0.1, -0.1, 0.09, -0.04);
       const lookingBack = ['edition-speaker', 'headset', 'sunglasses'].includes(id);

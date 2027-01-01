@@ -1,0 +1,175 @@
+.ex .ex-object {
+  overflow: visible;
+}
+.ex .ex-object > .stage-print {
+  width: 95%;
+  height: 95%;
+  position: absolute;
+  top: 2.5%;
+  left: 2.5%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.43;
+  color: var(--accent);
+  rotate: calc(var(--travel-y) * var(--spin, 150deg));
+  scale: calc(1 + var(--travel-y) * 0.33);
+  mask-image: radial-gradient(ellipse closest-side, transparent 55%, black 72%);
+}
+.ex:is(.ex-phone, .ex-speaker, .ex-keyswitch) .ex-object > .stage-print {
+  --spin: 12deg;
+}
+.ex:is(.ex-wheel, .ex-watch, .ex-grinder) .ex-object > .stage-print {
+  --spin: -300deg;
+}
+.ex .ex-detail-print {
+  height: 5cqw;
+  max-height: 88px;
+  aspect-ratio: 1;
+  margin-bottom: 1.5cqw;
+  color: var(--accent);
+}
+.ex .ex-detail-print svg {
+  width: 100%;
+  stroke-width: 4;
+  overflow: visible;
+}
+.ex .ex-step:nth-of-type(2) .ex-detail-print {
+  rotate: 60deg;
+}
+.ex .ex-step:last-child .ex-detail-print {
+  rotate: 120deg;
+}
+.ex .ex-step > div {
+  isolation: isolate;
+}
+.ex .ex-step h2 {
+  letter-spacing: -0.04em;
+}
+.ex .ex-step p {
+  font-family: manrope, Arial;
+  max-width: 34ch;
+}
+.ex .ex-step button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ex-watch .ex-copy h1,
+.ex-pen .ex-copy h1 {
+  font-style: italic;
+}
+.ex-lens .ex-copy h1,
+.ex-wheel .ex-copy h1 {
+  font-family: anton, sans-serif;
+  letter-spacing: -0.015em;
+}
+.ex-keyswitch .ex-copy h1 {
+  rotate: -5deg;
+}
+.ex-bulb .ex-pin {
+  background: radial-gradient(
+    ellipse at 72% 50%,
+    color-mix(in srgb, var(--accent) 31%, transparent),
+    transparent 53%
+  );
+}
+.ex-drone .ex-pin {
+  background: repeating-linear-gradient(0deg, transparent 0 6cqw, #00634316 6cqw calc(6cqw + 1px));
+}
+.ex-headphones .ex-copy h1 {
+  letter-spacing: -0.065em;
+}
+.ex-phone .ex-step small,
+.ex-grinder .ex-step small {
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.85em;
+}
+.ex-creator .ex-work {
+  perspective: 950px;
+}
+.ex-creator .ex-print {
+  isolation: isolate;
+  position: relative;
+  box-shadow: 0 1.5cqw 3cqw #0003;
+}
+.ex-creator .ex-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  padding: 1em;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 max(10px, 1cqw) jetbrains-mono;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ex-fan .ex-print {
+  rotate: -4deg;
+  border: 0.9cqw solid white;
+}
+.ex-wall .ex-print {
+  border-block: 1.2cqw dashed #222;
+}
+.ex-arc .ex-print {
+  border-radius: 14cqw 14cqw 0.6cqw 0.6cqw;
+}
+.ex-orbit .ex-print {
+  outline: 2px solid var(--accent);
+  outline-offset: 1cqw;
+}
+.ex-columns .ex-print {
+  rotate: 3deg;
+}
+.ex-creator .ex-work button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ex .ex-print {
+    animation: ex-view 0.62s both;
+  }
+  @supports (animation-timeline: view()) {
+    .ex .ex-step > div {
+      animation: ex-view both linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .ex .ex-step .stage-print {
+      animation: ex-sketch both linear;
+      animation-timeline: view();
+      animation-range: entry 5% cover 56%;
+      stroke-dasharray: 1250;
+    }
+    .ex-creator .ex-first .media-group {
+      animation: ex-bank both linear;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes ex-bank {
+  to {
+    rotate: x -32deg;
+    translate: 0 24%;
+  }
+}
+@keyframes ex-view {
+  from {
+    opacity: 0;
+    transform: perspective(850px) rotateY(-22deg) translateY(4cqw);
+  }
+}
+@keyframes ex-sketch {
+  from {
+    stroke-dashoffset: 1250;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@container (max-width:680px) {
+  .ex .ex-detail-print {
+    display: none;
+  }
+}

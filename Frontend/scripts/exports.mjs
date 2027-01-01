@@ -29,7 +29,7 @@ const views = {
   auth: 'AuthStage',
 };
 const manifest = Object.fromEntries(
-  TEMPLATES.map((t) => [t.id, { view: views[t.layout] || 'Scene', free: samples.includes(t.id) }]),
+  TEMPLATES.map((t) => [t.id, { view: t.layout==='iris' && t.model ? 'Showcase' : views[t.layout] || 'Scene', free: samples.includes(t.id) }]),
 );
 const fonts =
   'https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Bricolage+Grotesque:wght@700&family=Caveat:wght@600&family=Inter:wght@300;400;500;600;700&display=swap';
@@ -39,6 +39,7 @@ for (const view of new Set(Object.values(manifest).map((v) => v.view))) {
     stdin: {
       contents:
         entry +
+        (view === 'Iris' ? '' : "\nimport './components/typefaces.css';") +
         "\nimport {createRoot} from 'react-dom/client'; createRoot(document.getElementById('root')).render(<Site config={{template:__TILZO_TEMPLATE__,values:window.__SITE__.values}}/>);",
       resolveDir: path.resolve('src'),
       loader: 'jsx',
@@ -63,7 +64,7 @@ for (const view of new Set(Object.values(manifest).map((v) => v.view))) {
     'react-dom',
     'lenis',
     ...(js.includes('THREE') ? ['three'] : []),
-    ...Object.keys(pkg.dependencies).filter((d) => d.startsWith('@fontsource/') && ['Scene','LaunchPage'].includes(view)),
+    ...Object.keys(pkg.dependencies).filter((d) => d.startsWith('@fontsource/') && view !== 'Iris'),
   ]
     .map((d) => read('node_modules/' + d + '/LICENSE', 'utf8'))
     .join('\n');

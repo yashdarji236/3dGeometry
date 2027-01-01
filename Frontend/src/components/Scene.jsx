@@ -1,5 +1,6 @@
+import './film.css';
 import ResponsiveNav from './ResponsiveNav';
-import { useTemplateScroll } from './useTemplateScroll';
+import { useTemplateScroll, scrollView } from './useTemplateScroll';
 import { destination } from './links';
 import { useRef } from 'react';
 import AnimatedText, { Counter, RotatingWords } from './AnimatedText';
@@ -54,7 +55,13 @@ export default function Scene({ template, values, onChange, onDragEnd, replay })
   };
 
   const stage = (
-    <Stage progress={progress} id={template.id} values={values} buildKey={buildKeyFor(template, values)} />
+    <Stage
+      track={template.film?.camera}
+      progress={progress}
+      id={template.id}
+      values={values}
+      buildKey={buildKeyFor(template, values)}
+    />
   );
   if (['hero', 'media', 'framed'].includes(template.layout)) {
     const Page = template.layout === 'hero' ? MotionHero : Exhibit;
@@ -75,63 +82,100 @@ export default function Scene({ template, values, onChange, onDragEnd, replay })
     );
   }
 
+  const v = values;
+  const jump = (i) =>
+    scrollView(scroll.current, { top: scroll.current.querySelectorAll('section,footer')[i] });
+  const links = v.navUrls?.split(',') || [];
+  const address = destination(v.ctaUrl);
+  const labels = v.nav.split(',');
   return (
-    <div ref={scroll} data-stage-scroll="sticky" tabIndex={0} aria-label={template.name}>
-      <div
-        className={`tpl tpl-${template.id} layout-${template.layout}`}
-        style={{
-          '--bg': values.background,
-          '--frame': template.frame,
-          '--accent': values.accent,
-        }}
-      >
-        {stage}
-        <header className="tpl-head">
-          <strong>{values.brand}</strong>
+    <div
+      ref={scroll}
+      data-stage-scroll=""
+      tabIndex={0}
+      aria-label={template.name}
+      className={'film film-' + template.layout}
+      data-track={template.film.camera}
+      style={{
+        '--paper': v.background,
+        '--ink': v.textColor,
+        '--accent': v.accent,
+        '--face': template.film.face,
+        '--letter': Math.min(8.9, 77 / Math.max(...v.headline.split(/\s/).map((s) => s.length), 1)) + 'cqw',
+      }}
+    >
+      <div className="film-back">{stage}</div>
+      <div className="film-cover">
+        <header>
+          <strong>{v.brand}</strong>
           <ResponsiveNav>
-            {values.nav.split(',').map((n, i) =>
-              destination((values.navUrls || '').split(',')[i]) ? (
-                <a key={i} href={destination((values.navUrls || '').split(',')[i])}>
-                  {n.trim()}
+            {labels.map((n, i) =>
+              destination(links[i]) ? (
+                <a key={i} href={destination(links[i])}>
+                  {n}
                 </a>
               ) : (
-                <span key={i}>{n.trim()}</span>
+                <button key={i} onClick={() => jump(Math.min(2, i))}>
+                  {n}
+                </button>
               ),
             )}
           </ResponsiveNav>
         </header>
         <div
-          key={`${values.textMotion}-${values.textSpeed}-${values.textDelay}-${replay}`}
-          className={`tpl-copy motion-${values.textMotion}`}
+          className={'film-title motion-' + v.textMotion}
+          key={[v.textMotion, v.textSpeed, v.textDelay, replay].join('-')}
           onPointerDown={start}
           onPointerMove={move}
           onPointerUp={stop}
           onPointerCancel={stop}
           style={{
-            translate: `${values.textX}cqw ${values.textY}cqh`,
-            scale: String(values.textSize),
-            color: values.textColor,
-            animationDuration: `${(['float', 'pulse'].includes(values.textMotion) ? 4 : 1.2) / values.textSpeed}s`,
+            translate: v.textX + 'cqw ' + v.textY + 'cqh',
+            scale: v.textSize,
+            animationDuration:
+              v.textMotion === 'none'
+                ? undefined
+                : (['float', 'pulse'].includes(v.textMotion) ? 4 : 1.2) / v.textSpeed + 's',
           }}
         >
-          {values.textMotion === 'counter' && <Counter speed={values.textSpeed} />}
-          {values.textMotion === 'rotate' && (
-            <RotatingWords words={values.loadingWords} speed={values.textSpeed} />
+          <small>{v.badge}</small>
+          {v.textMotion === 'counter' && <Counter speed={v.textSpeed} />}
+          {v.textMotion === 'rotate' && <RotatingWords words={v.loadingWords} speed={v.textSpeed} />}
+          <h1>{animated(v.headline)}</h1>
+          <p>{animated(v.body)}</p>
+          {address ? (
+            <a className="film-next" href={address}>
+              {v.button} ↗
+            </a>
+          ) : (
+            <button className="film-next" onClick={() => jump(0)}>
+              {v.button} ↓
+            </button>
           )}
-          <h1>{animated(values.headline)}</h1>
-          <p>{animated(values.body)}</p>
-          <button
-            type="button"
-            onClick={() =>
-              window.location.assign(
-                destination(values.ctaUrl) || 'mailto:?subject=' + encodeURIComponent(values.brand),
-              )
-            }
-          >
-            {values.button}
-          </button>
         </div>
       </div>
+      {[
+        [v.title, v.story],
+        [v.second, v.secondBody],
+      ].map(([title, body], i) => (
+        <section key={i}>
+          <div>
+            <small>
+              0{i + 1} &nbsp;/&nbsp; {labels[i]}
+            </small>
+            <h2>{title}</h2>
+            <p>{body}</p>
+            <button className="film-next" onClick={() => jump(i + 1)}>
+              {i === 0 ? v.second : v.contact} ↓
+            </button>
+          </div>
+        </section>
+      ))}
+      <footer>
+        <strong>{v.brand}</strong>
+        <a href={address || 'mailto:' + encodeURIComponent(v.email).replace('%40', '@')}>{v.contact} ↗</a>
+        <button onClick={() => scrollView(scroll.current, { top: 0 })}>Back to top ↑</button>
+      </footer>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useTemplateScroll, scrollView } from './useTemplateScroll';
 import { destination } from './links';
 import './kinetic.css';
+import './editionsInMotion.css';
 
 const series = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
 function Drawing({ id }) {
@@ -29,6 +30,7 @@ function Drawing({ id }) {
                 key={i}
                 fill="var(--paper)"
                 stroke="currentColor"
+                style={{ '--contour': i }}
                 strokeWidth="1.35"
                 d={
                   series(120, (j) => {
@@ -252,12 +254,23 @@ export default function Kinetic({ template, values: v, editorTab }) {
             <button onClick={() => go(details.current)}>{v.button} ↓</button>
           </div>
           <div className="k-drawing">
+            {template.id === 'phono' && (
+              <div className="k-sleeve" aria-hidden="true">
+                <b>{v.brand}</b>
+                <small>{v.badge}</small>
+              </div>
+            )}
             <Drawing id={template.id} />
           </div>
         </div>
       </div>
       <section ref={details}>
-        <h2>{v.title}</h2>
+        <div className="k-plate">
+          <h2>{v.title}</h2>
+          <div className="k-crop" aria-hidden="true" style={{ '--selected': Math.max(0, active) }}>
+            <Drawing id={template.id} />
+          </div>
+        </div>
         <div className="k-list">
           {v.items.split('|').map((item, i) => (
             <div key={i}>
