@@ -11,6 +11,26 @@ import Gallery from './components/Gallery';
 import { TEMPLATES } from './templates';
 
 const Editor = lazy(() => import('./components/Editor'));
+
+function EditorLoader() {
+  return (
+    <div className="editor-loading" role="status" aria-live="polite">
+      <div className="editor-loader" aria-hidden="true">
+        <span className="editor-loader-ring" />
+        <span className="editor-loader-ring inner" />
+        <span className="editor-loader-core" />
+      </div>
+      <p className="editor-loading-text">
+        Loading editor
+        <span className="editor-loading-dots" aria-hidden="true">
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
+        </span>
+      </p>
+    </div>
+  );
+}
 const params = new URLSearchParams(location.search);
 const billing = params.get('billing');
 const cancelled = billing === 'cancel' || ['failed', 'cancelled', 'canceled'].includes(params.get('status'));
@@ -173,8 +193,8 @@ export default function App({ initialError = '', verificationTicket = '', verifi
         <button onClick={e=>{history.replaceState(null,'',location.pathname+location.hash);e.currentTarget.parentElement.hidden=true}}>Dismiss</button>
       </div>}
       {template ? (
-        <Suspense fallback={<p role="status">Loading editor…</p>}>
-        <Editor pro={user?.subscription?.tier === 'pro'} studio={studio} key={template.id} template={template} />
+        <Suspense fallback={<EditorLoader />}>
+          <Editor pro={user?.subscription?.tier === 'pro'} studio={studio} key={template.id} template={template} />
         </Suspense>
       ) : (
         <Gallery query={query} user={user} />
