@@ -4,8 +4,8 @@
 .bar .share,
 .start-actions a,
 .export-panel .upgrade {
-  background: #a9f6cf;
-  color: #072b20;
+  background: var(--studio-mint);
+  color: var(--studio-ink);
   border: 0;
 }
 .start-actions,
@@ -28,7 +28,7 @@
   max-height: 90dvh;
   border: 1px solid #393e41;
   border-radius: 20px;
-  background: #111416;
+  background: #101713;
   color: white;
   padding: 28px;
   line-height: 1.55;
@@ -54,7 +54,7 @@
 }
 .export-panel small,
 .export-panel [role='status'] {
-  color: #acf4ce;
+  color: var(--studio-highlight);
 }
 .export-panel summary {
   cursor: pointer;
@@ -249,8 +249,8 @@ html.lenis {
     width: min(310px, calc(100vw - 20px));
     padding: 10px;
     gap: 6px;
-    background: #15181d;
-    border: 1px solid #343942;
+    background: #101713;
+    border: 1px solid #304038;
     border-radius: 16px;
     box-shadow: 0 16px 44px #0008;
     overflow: auto;
@@ -267,7 +267,7 @@ html.lenis {
     font-size: 15px;
   }
   .bar .nav-links a:hover {
-    background: #242931;
+    background: #1a2b21;
   }
   .editor {
     grid-template-columns: minmax(0, 1fr);
@@ -427,13 +427,13 @@ html.lenis {
   width: 38px;
   height: 38px;
   border: 1px solid #c9ffe4;
-  background: #a9f6cf;
-  color: #072b20;
+  background: var(--studio-mint);
+  color: var(--studio-ink);
   font-size: 16px;
   font-weight: 700;
 }
 .account .avatar:is(:hover, [aria-expanded='true']) {
-  box-shadow: 0 0 0 3px #a9f6cf30;
+  box-shadow: 0 0 0 3px #57f1a430;
 }
 .account-panel {
   position: absolute;
@@ -441,9 +441,9 @@ html.lenis {
   top: calc(100% + 10px);
   width: min(270px, calc(100vw - 80px));
   padding: 6px;
-  border: 1px solid #343942;
+  border: 1px solid #304038;
   border-radius: 14px;
-  background: #15181d;
+  background: #101713;
   box-shadow: 0 16px 44px #0008;
 }
 .account-panel p {
@@ -465,7 +465,7 @@ html.lenis {
   border: 0;
 }
 .account-panel button:hover {
-  background: #262a30;
+  background: #1a2b21;
 }
 @media (max-width: 800px) {
   .bar-actions {

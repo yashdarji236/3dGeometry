@@ -6,7 +6,7 @@ import Sculpture from './Sculpture';
 import './storefront.css';
 
 const studies = [
-  ['silk', 'Copper silk', '#ff4714', '#ffb176'],
+  ['silk', 'Mint silk', '#57f1a4', '#20ac76'],
   ['clover', 'Glacier', '#335aea', '#c6fff4'],
   ['pleat', 'Petal fold', '#d23269', '#ffd8ca'],
 ];

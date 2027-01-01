@@ -11,7 +11,7 @@ const mark = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="104" he
 
 // Explicit allowlist: never copy standalone projects or original photographs to dist.
 await mkdir('dist/previews', { recursive: true });
-for (const file of ['_headers', 'favicon.ico', 'favicon.svg'])
+for (const file of ['_headers', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png'])
   await copyFile('public/' + file, 'dist/' + file);
 
 for (const file of await readdir('public/previews')) {

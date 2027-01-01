@@ -1,9 +1,16 @@
 @import './components/typefaces.css';
+
+:root {
+  --studio-mint: #57f1a4;
+  --studio-highlight: #a3f8cd;
+  --studio-ink: #041c10;
+  --studio-bg: #090d0b;
+}
 body:has(.gallery),
 body:has(.editor) {
-  background: #10100f;
-  --line: #32322e;
-  --muted: #a4a39c;
+  background: var(--studio-bg);
+  --line: #2b3831;
+  --muted: #a4afa9;
 }
 #root > .bar,
 .gallery,
@@ -11,7 +18,7 @@ body:has(.editor) {
   font-family: 'space-grotesk', Arial, sans-serif;
 }
 #root > .bar {
-  background: #10100ff2;
+  background: #090d0bf2;
   border-color: #ffffff1e;
   gap: clamp(10px, 1.4vw, 24px);
 }
@@ -29,8 +36,17 @@ body:has(.editor) {
     sans-serif;
   letter-spacing: -0.075em;
 }
-.bar .logo svg {
-  color: #ff6636;
+.bar .logo img {
+  height: auto;
+  mix-blend-mode: lighten;
+}
+:is(.bar, .gallery, .editor > .panel, .account-dialog) :focus-visible {
+  outline-color: var(--studio-mint);
+}
+#root .bar input:focus-visible {
+  border-color: var(--studio-mint);
+  outline: 3px solid #57f1a421;
+  outline-offset: 0;
 }
 .bar .nav-links,
 .bar input,
@@ -39,20 +55,23 @@ body:has(.editor) {
 }
 #root .bar input {
   border-radius: 9px;
-  background: #1c1c1a;
+  background: #151c18;
   padding: 10px 14px;
 }
 #root .bar .share,
 #root .upgrade,
 .gallery .access.free,
 #root .account .avatar {
-  background: #ff6c3f;
-  color: #190d03;
+  background: var(--studio-mint);
+  color: var(--studio-ink);
   font-weight: 600;
 }
-.bar .share:hover,
-.show-copy button:hover {
-  filter: brightness(1.14);
+#root .bar .share:hover,
+#root .upgrade:hover,
+#root .account .avatar:hover,
+.show-copy button:hover,
+.account-dialog .account-submit:hover {
+  background: var(--studio-highlight);
 }
 .bar button:not(.google-button, .share, .avatar) {
   background-color: transparent;
@@ -60,7 +79,7 @@ body:has(.editor) {
 .gallery {
   max-width: calc(1540px + 8vw);
   padding: 0 4vw;
-  color: #f5f3ed;
+  color: #f3f9f5;
 }
 .showroom {
   display: grid;
@@ -121,7 +140,7 @@ body:has(.editor) {
   letter-spacing: -0.068em;
 }
 .show-copy p {
-  color: #c3c2bb;
+  color: #c0ccc5;
   font:
     400 clamp(16px, 1.28vw, 21px)/1.58 'manrope',
     Arial;
@@ -145,15 +164,18 @@ body:has(.editor) {
 .show-copy button {
   border: 0;
   border-radius: 100px;
-  background: #f5f3ed;
-  color: #111;
+  background: var(--studio-mint);
+  color: var(--studio-ink);
+  font-weight: 600;
   padding: 15px 21px;
 }
 .show-offer {
   font-size: 12px;
-  color: #aaa89f;
+  color: #a3afa9;
 }
-.show-copy a:hover {
+.show-copy a:hover,
+.gallery .storelinks a:hover {
+  color: var(--studio-highlight);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -191,15 +213,15 @@ canvas.sculpture:not(.cast) {
   display: grid;
   place-items: center;
   padding: 9px;
-  background: #10100f99;
+  background: #090d0b99;
 }
 .show-caption svg {
   width: 16px;
   height: 16px;
 }
 .show-caption button:hover {
-  background: #fff;
-  color: #111;
+  background: var(--studio-highlight);
+  color: var(--studio-ink);
 }
 .gallery .library-head {
   padding: 42px 0 22px;
@@ -212,14 +234,14 @@ canvas.sculpture:not(.cast) {
   font-size: clamp(30px, 3.1vw, 54px);
 }
 .library-head sup {
-  color: #ff8357;
+  color: var(--studio-mint);
 }
 .gallery .sorts button,
 .gallery .chips button,
 .gallery .card button,
 .storelinks button {
   background: transparent;
-  color: #b6b5ad;
+  color: #afbbb4;
   font-size: 13px;
   border-color: #ffffff25;
   padding: 9px 14px;
@@ -232,22 +254,28 @@ canvas.sculpture:not(.cast) {
 .gallery .sorts button[aria-pressed='true'] {
   text-decoration: underline;
   text-underline-offset: 6px;
-  color: white;
+  color: var(--studio-mint);
 }
 .gallery .chips {
   flex-wrap: wrap;
   gap: 6px;
   padding-bottom: 26px;
 }
-.gallery .chips button:is(:hover, [aria-pressed='true']),
-.gallery .card button:hover {
-  color: #151513;
-  background: #efeee8;
+.gallery .chips button:hover,
+.gallery .card button:hover,
+.gallery .storelinks button:hover {
+  border-color: #57f1a46b;
+  color: var(--studio-highlight);
+  background: #57f1a410;
+}
+.gallery .chips button[aria-pressed='true'] {
+  background: var(--studio-mint);
+  color: var(--studio-ink);
 }
 .gallery .shot {
   border: 0;
   border-radius: 8px;
-  background: #21211e;
+  background: #19211c;
 }
 .gallery .card > div {
   padding-top: 14px;
@@ -275,28 +303,28 @@ canvas.sculpture:not(.cast) {
   color: white;
 }
 .editor .panel {
-  background: #171716;
-  --line: #373632;
+  background: #101713;
+  --line: #304038;
 }
 .editor .panel :is(button, select, input:not([type='range'], [type='color']), textarea) {
-  background: #232320;
-  color: #efece5;
-  border-color: #3c3b37;
+  background: #1a241e;
+  color: #eff8f3;
+  border-color: #34443b;
   border-radius: 6px;
 }
 .editor .panel button[aria-pressed='true'] {
-  background: #ff7141;
-  color: #161411;
+  background: var(--studio-mint);
+  color: var(--studio-ink);
 }
 .editor .panel .field .val,
 .editor .panel legend {
-  color: #ffae8c;
+  color: var(--studio-highlight);
 }
 .editor .panel .panel-head h2 {
   letter-spacing: -0.04em;
 }
 .editor .panel .panel-body {
-  background: #111110;
+  background: #0b100d;
 }
 .editor .panel fieldset {
   background: transparent;
@@ -306,7 +334,24 @@ canvas.sculpture:not(.cast) {
   border-color: var(--line);
 }
 .editor .panel input[type='range'] {
-  accent-color: #ff784d;
+  accent-color: var(--studio-mint);
+}
+.editor .panel input[type='range']::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--studio-mint) var(--fill, 50%), var(--line) var(--fill, 50%));
+}
+.editor .panel input[type='range']::-webkit-slider-thumb {
+  border-color: var(--studio-mint);
+  box-shadow: 0 0 0 3px #57f1a421;
+}
+.editor .panel input[type='range']::-moz-range-track {
+  background: var(--line);
+}
+.editor .panel input[type='range']::-moz-range-progress {
+  background: var(--studio-mint);
+}
+.editor .panel input[type='range']::-moz-range-thumb {
+  border-color: var(--studio-mint);
+  box-shadow: 0 0 0 3px #57f1a421;
 }
 @media (max-width: 1060px) {
   .gallery ul {
@@ -329,8 +374,8 @@ canvas.sculpture:not(.cast) {
   .bar .logo {
     gap: 4px;
   }
-  .bar .logo svg {
-    width: 20px;
+  .bar .logo img {
+    width: 30px;
   }
   .gallery .library-head {
     align-items: start;
@@ -365,7 +410,11 @@ canvas.sculpture:not(.cast) {
     padding: 12px 15px;
   }
   .show-object {
-    height: min(89vw, 400px);
+    height: min(94vw, 420px);
+  }
+  .show-object canvas {
+    top: 0;
+    height: calc(100% - 48px);
   }
   .showroom:before {
     inset: 40% 0 0;
@@ -387,9 +436,6 @@ canvas.sculpture:not(.cast) {
   }
   .bar:has(+ .editor) .logo {
     font-size: 0;
-  }
-  .bar .logo svg {
-    width: 24px;
   }
   .gallery .library-head .sorts {
     gap: 6px;
