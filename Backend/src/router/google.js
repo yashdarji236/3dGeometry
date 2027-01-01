@@ -36,7 +36,8 @@ const stateStore = {
         sameSite: 'lax',
         signed: true,
         maxAge: 600000,
-        secure: process.env.NODE_ENV === 'production' || process.env.GOOGLE_CALLBACK_URL.startsWith('https:'),
+        secure:
+          process.env.NODE_ENV === 'production' || Boolean(process.env.GOOGLE_CALLBACK_URL?.startsWith('https:')),
       },
     );
     done(null, state);
@@ -89,7 +90,10 @@ async function verifyGoogle(req, _access, _unused, params, _profile, done) {
 let configured = false;
 router.use((req, res, next) => {
   res.set({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' });
-  const { CLIENT_ID, CLIENT_SECRET, GOOGLE_CALLBACK_URL } = process.env;
+  const { CLIENT_ID, CLIENT_SECRET } = process.env;
+  const GOOGLE_CALLBACK_URL =
+    process.env.GOOGLE_CALLBACK_URL ||
+    (process.env.NODE_ENV === 'production' ? 'https://threedgeometry.onrender.com/auth/google/callback' : '');
   if (!CLIENT_ID || !CLIENT_SECRET || !GOOGLE_CALLBACK_URL) return finish(res, 'configuration');
   if (!db.isDBConnected()) return finish(res, 'database');
   if (!configured) {
