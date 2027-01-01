@@ -59,7 +59,9 @@ async function createCheckoutSession(req, res) {
     )
       return res.status(503).json({ error: 'The $5 lifetime product is unavailable.' });
 
-    const origin = new URL(process.env.APP_URL).origin;
+    const fallbackAppUrl =
+      process.env.NODE_ENV === 'production' ? 'https://3d-geometry-delta.vercel.app' : 'http://localhost:5173';
+    const origin = new URL(process.env.APP_URL || fallbackAppUrl).origin;
     const session = await api.checkoutSessions.create({
       product_cart: [{ product_id: product, quantity: 1 }],
       customer: { email: req.user.email, name: req.user.name },

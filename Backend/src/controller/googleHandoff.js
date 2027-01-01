@@ -7,7 +7,9 @@ const valid = (value) => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test
 
 // The fragment holds a one-use ticket. Only the initiating tab has its verifier.
 function finish(res, result) {
-  const target = new URL(process.env.APP_URL || 'http://localhost:5173');
+  const fallbackAppUrl =
+    process.env.NODE_ENV === 'production' ? 'https://3d-geometry-delta.vercel.app' : 'http://localhost:5173';
+  const target = new URL(process.env.APP_URL || fallbackAppUrl);
   target.hash = 'google=' + encodeURIComponent(result);
   return res.redirect(303, target.href);
 }

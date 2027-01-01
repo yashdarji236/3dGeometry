@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3000/api' : '/api');
+const API_BASE =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? 'http://localhost:3000/api' : 'https://threedgeometry.onrender.com/api');
 
 function getAuthHeaders() {
   const token = localStorage.getItem('geokit_token');

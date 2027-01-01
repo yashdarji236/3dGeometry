@@ -7,8 +7,28 @@ const app = express();
 require('./middleware/security')(app);
 app.use('/auth/google', require('./router/google'));
 
-const frontend = process.env.APP_URL || (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5173');
-app.use(cors({ origin: URL.canParse(frontend) ? new URL(frontend).origin : false }));
+const allowedOrigins = new Set(
+  [
+    'https://3d-geometry-delta.vercel.app',
+    'http://localhost:5173',
+    'http://localhost:3000',
+    ...(process.env.APP_URL ? process.env.APP_URL.split(',') : []),
+    ...(process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(',') : []),
+  ]
+    .map((value) => value.trim())
+    .filter((value) => URL.canParse(value))
+    .map((value) => new URL(value).origin),
+);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+      return callback(null, false);
+    },
+    credentials: true,
+  }),
+);
 app.post(
   '/api/billing/webhook',
   express.raw({ type: 'application/json' }),

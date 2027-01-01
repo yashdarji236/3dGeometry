@@ -14,7 +14,8 @@ const hints = {
 
 function settings() {
   const dev = process.env.NODE_ENV !== 'production';
-  const origin = process.env.APP_URL?.trim() || (dev ? 'http://localhost:5173' : '');
+  const origin =
+    process.env.APP_URL?.trim() || (dev ? 'http://localhost:5173' : 'https://3d-geometry-delta.vercel.app');
   if (!URL.canParse(origin)) return { code: 'MAIL_APP_URL' };
   const url = new URL(origin);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
