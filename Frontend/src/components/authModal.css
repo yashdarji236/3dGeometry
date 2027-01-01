@@ -63,7 +63,7 @@
     sans-serif;
 }
 .account-dialog :focus-visible {
-  outline: 2px solid #a9f6cf;
+  outline: 2px solid var(--studio-mint);
   outline-offset: 2px;
 }
 .account-dialog .google-button,
@@ -74,8 +74,8 @@
   min-height: 45px;
 }
 .account-dialog .account-submit {
-  background: #a9f6cf;
-  color: #072b20;
+  background: var(--studio-mint);
+  color: var(--studio-ink);
   font-weight: 700;
   border: none;
   margin-top: 5px;
@@ -111,7 +111,7 @@
 .account-links button {
   border: none;
   background: none;
-  color: #a9f6cf;
+  color: var(--studio-highlight);
   padding: 3px;
   font: inherit;
   font-weight: bold;

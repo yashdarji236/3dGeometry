@@ -133,7 +133,8 @@ export default function App({ initialError = '', verificationTicket = '', verifi
     <>
       <header className="bar">
         <a className="logo" href="#">
-          <svg width="28" height="26" viewBox="0 0 32 28" aria-hidden="true" fill="currentColor"><path d="M0 8 5 0h27l-5 8H0ZM9 10h17l-5 8H4zm5 10h6l-5 8H9Z"/></svg>Tilzo Labs
+          <img src="/favicon.svg?v=mint" width="36" height="36" alt="" />
+          Tilzo Labs
         </a>
         {!template && (
           <input

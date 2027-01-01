@@ -44,7 +44,12 @@ export function documents(email) {
   return Object.fromEntries(
     Object.entries(pages).map(([slug, [title, copy]]) => [
       slug + '.html',
-      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Tilzo Labs</title><style>body{background:#0b0d0f;color:#e0e6e4;font:17px/1.65 system-ui;max-width:700px;margin:6vh auto;padding:0 6%}a{color:#b2f4ce}h1{line-height:1.08;letter-spacing:-.05em;font-size:clamp(36px,6vw,64px)}nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}</style></head><body><a href="/">← Tilzo Labs</a><h1>${title}</h1>${copy
+      `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Tilzo Labs</title>
+    <meta name="theme-color" content="#090d0b" />
+    <link rel="icon" href="/favicon.ico?v=mint" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg?v=mint" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <style>body{background:#090d0b;color:#e0e6e4;font:17px/1.65 system-ui;max-width:700px;margin:6vh auto;padding:0 6%}a{color:#57f1a4}h1{line-height:1.08;letter-spacing:-.05em;font-size:clamp(36px,6vw,64px)}nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}</style></head><body><a href="/">← Tilzo Labs</a><h1>${title}</h1>${copy
         .split('\n\n')
         .map((p) => '<p>' + escape(p) + '</p>')
         .join('')}<p>Support · ${support}</p><nav>${Object.keys(pages)
