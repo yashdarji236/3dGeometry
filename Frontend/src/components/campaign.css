@@ -1,0 +1,142 @@
+.launch-stage .stage-print {
+  pointer-events: none;
+  position: absolute;
+  overflow: visible;
+  z-index: -2;
+  top: var(--ly);
+  left: var(--lx);
+  width: min(52cqw, 86cqh);
+  translate: -50% -50%;
+  scale: calc(1 + 0.38 * var(--swell));
+  rotate: calc(var(--arc) * var(--swing, 1));
+  color: var(--signal);
+  opacity: calc(0.24 + 0.25 * var(--swell));
+  transition: opacity 0.4s;
+}
+.launch-page:is([data-design='groove'], [data-design='splash'], [data-design='tempo'], [data-design='film'])
+  .stage-print {
+  --swing: -0.5;
+  color: var(--ink);
+}
+.launch-page:is(
+    [data-design='desert'],
+    [data-design='dew'],
+    [data-design='draft'],
+    [data-design='kiln'],
+    [data-design='riviera'],
+    [data-design='summit'],
+    [data-design='matrix'],
+    [data-design='pop']
+  )
+  .stage-print {
+  --swing: 0;
+}
+.launch-page:is([data-design='citrus'], [data-design='press'], [data-design='botanic']) .stage-print {
+  --swing: 1.85;
+}
+.launch-page:is([data-design='arcade'], [data-design='track'], [data-design='rouge']) .stage-print {
+  --swing: -0.22;
+}
+.launch-page .launch-stage:not([data-stop='0']) {
+  background:
+    radial-gradient(
+      ellipse 57% 77% at var(--lx) var(--ly),
+      color-mix(in srgb, var(--signal) 22%, transparent),
+      transparent
+    ),
+    linear-gradient(125deg, transparent 20%, color-mix(in srgb, var(--paint) 11%, transparent));
+}
+.launch-page .launch-stage:not([data-stop='0']) .stage-print {
+  opacity: calc(0.32 + 0.35 * var(--swell));
+}
+.launch-page .launch-stage[data-stop='1'] .stage-print {
+  opacity: 0.13;
+}
+.launch-page .launch-stage:not([data-stop='0']) .launch-art {
+  opacity: calc(0.94 - var(--light) * 0.68);
+}
+.launch-page .launch-art {
+  transition: opacity 0.5s;
+}
+.launch-page .launch-copy small,
+.launch-page .launch-shortcuts b {
+  font-family: jetbrains-mono, monospace;
+}
+.launch-page .launch-copy > p {
+  font-family: manrope, sans-serif;
+  line-height: 1.52;
+}
+.launch-page .launch-copy .launch-action {
+  transition:
+    background-color 0.3s,
+    translate 0.3s;
+}
+.launch-page .launch-copy .launch-action:hover {
+  translate: 0 -3px;
+}
+.launch-page:is([data-design='rouge'], [data-design='botanic'], [data-design='desert'], [data-design='kiln'])
+  .launch-copy
+  h1
+  span:last-child {
+  font-style: italic;
+}
+.launch-page:is([data-design='film'], [data-design='matrix'], [data-design='draft']) .launch-logo i {
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.launch-page:is([data-design='pop'], [data-design='groove'], [data-design='splash']) .launch-copy small {
+  rotate: -3deg;
+  display: inline-block;
+}
+.launch-page:is(
+    [data-design='portal'],
+    [data-design='sonic'],
+    [data-design='acoustic'],
+    [data-design='lunar']
+  )
+  .launch-copy
+  h1 {
+  text-shadow: 0 0 0.55em color-mix(in srgb, var(--signal) 30%, transparent);
+}
+.launch-page:is([data-design='arcade'], [data-design='track'], [data-design='tempo'], [data-design='summit'])
+  .launch-copy
+  h1 {
+  transform: skew(-6deg);
+  transform-origin: bottom left;
+}
+.launch-page:is([data-design='citrus'], [data-design='riviera'], [data-design='dew']) .launch-logo i {
+  border-radius: 0 100% 0 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .launch-stage:is([data-stop='2'], [data-stop='3'], [data-stop='4']) .launch-copy > p {
+    animation: campaign-in 0.64s cubic-bezier(0.19, 0.84, 0.4, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .launch-page footer strong {
+      animation: campaign-end both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+@keyframes campaign-in {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(12px);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes campaign-end {
+  from {
+    opacity: 0.3;
+    letter-spacing: 0.08em;
+    transform: translateY(18%);
+  }
+}
+@container (aspect-ratio<1.1) {
+  .launch-stage .stage-print {
+    width: min(94cqw, 56cqh);
+  }
+}

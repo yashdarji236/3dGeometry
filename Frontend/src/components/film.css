@@ -1,0 +1,253 @@
+.film {
+  container-type: size;
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--ink);
+  --angle: 90deg;
+  font:
+    400 16px/1.5 manrope,
+    Arial;
+  overflow-wrap: anywhere;
+}
+.film-back {
+  position: sticky;
+  top: 0;
+  height: 100cqh;
+  margin-bottom: -100cqh;
+  z-index: -1;
+}
+.film-back::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 48%,
+    color-mix(in srgb, var(--paper) 64%, transparent)
+  );
+}
+.film-cover,
+.film section {
+  position: relative;
+  min-height: 100cqh;
+  display: flex;
+  align-items: center;
+  padding: 11cqw 5cqw 7cqw;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--angle),
+    var(--paper),
+    color-mix(in srgb, var(--paper) 87%, transparent) 35%,
+    transparent 69%
+  );
+  overflow: clip;
+}
+.film :is(header, nav, footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+.film header {
+  position: absolute;
+  top: 0;
+  inset-inline: 5cqw;
+  z-index: 3;
+  padding: 2.5cqw 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  pointer-events: auto;
+}
+.film strong {
+  font: 400 clamp(19px, 2.05cqw, 44px) 'space-grotesk';
+  letter-spacing: -0.055em;
+}
+.film nav,
+.film footer {
+  font-size: clamp(14px, 1.25cqw, 24px);
+}
+.film button {
+  font: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+.film :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.33em;
+}
+.film-title,
+.film section > div {
+  position: relative;
+  pointer-events: auto;
+  width: 49%;
+  touch-action: pan-y;
+}
+.film-title {
+  cursor: grab;
+}
+.film small {
+  font: 400 clamp(10px, 1cqw, 18px) 'jetbrains-mono';
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: color-mix(in srgb, var(--accent) 64%, var(--ink));
+}
+.film :is(h1, h2) {
+  font:
+    400 var(--letter)/0.97 var(--face),
+    Arial;
+  letter-spacing: -0.05em;
+  margin: 2cqw 0;
+  text-wrap: balance;
+}
+.film h2 {
+  font-size: 6cqw;
+}
+.film p {
+  max-width: 37ch;
+  text-wrap: pretty;
+  font-size: clamp(16px, 1.56cqw, 30px);
+  line-height: 1.54;
+}
+.film .film-next {
+  display: inline-flex;
+  padding: 1em 1.6em;
+  margin-top: max(22px, 2.5cqw);
+  border-radius: 50px;
+  letter-spacing: -0.01em;
+  font: 500 clamp(14px, 1.25cqw, 22px) 'space-grotesk';
+  color: var(--paper);
+  background: var(--ink);
+}
+.film-right .film-cover,
+.film:not(.film-right) section:first-of-type,
+.film-right section:last-of-type {
+  --angle: 270deg;
+  justify-content: end;
+}
+.film-minimal .film-cover,
+.film-poster .film-cover {
+  --angle: 0deg;
+  align-items: end;
+}
+.film-minimal .film-title,
+.film-poster .film-title {
+  width: 85%;
+}
+.film-minimal h1,
+.film-poster h1 {
+  font-size: min(10cqw, 15cqh);
+}
+.film-poster .film-title {
+  text-transform: uppercase;
+}
+.film-poster p {
+  text-transform: none;
+}
+.film-panel .film-next,
+.film-poster .film-next {
+  border-radius: 0;
+}
+.film-panel h1 {
+  font-size: calc(var(--letter) * 0.83);
+}
+.film-centre .film-cover {
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(#0001, #0006, #0003);
+}
+.film-centre .film-title {
+  width: 78%;
+}
+.film-centre p {
+  margin: auto;
+}
+.film footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 6cqw 5cqw;
+  flex-wrap: wrap;
+}
+.film footer a {
+  font: 400 3.4cqw var(--face);
+  letter-spacing: -0.04em;
+}
+@container (max-width:680px) {
+  .film .film-cover,
+  .film section {
+    align-items: end;
+    text-align: left;
+    --angle: 0deg;
+    padding: 45cqh 6cqw 7cqh;
+    background: linear-gradient(
+      0deg,
+      var(--paper),
+      color-mix(in srgb, var(--paper) 88%, transparent) 29%,
+      transparent 68%
+    );
+  }
+  .film .film-cover .film-title,
+  .film section > div {
+    width: 100%;
+  }
+  .film header {
+    padding: 14px 0;
+  }
+  .film :is(h1, h2),
+  .film .film-cover h1 {
+    font-size: 11cqw;
+    margin: 14px 0;
+  }
+  .film footer a {
+    font-size: 7cqw;
+    width: 100%;
+  }
+  .film-centre p {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-title h1 {
+    animation: film-open 0.8s cubic-bezier(0.22, 0.85, 0.26, 1) backwards;
+  }
+  @supports (animation-timeline: view()) {
+    .film section > div {
+      animation: film-open both linear;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .film .film-title.motion-none {
+      animation: film-exit both linear;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes film-open {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+    transform: translateY(3cqw);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes film-exit {
+  to {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-14deg) scale(0.83);
+  }
+}
+.film :is(h1, h2, p) {
+  text-shadow: 0 1px 15px var(--paper);
+}
+.film-centre .film-cover {
+  background: radial-gradient(
+    ellipse 54% 53%,
+    color-mix(in srgb, var(--paper) 82%, transparent),
+    transparent
+  );
+}

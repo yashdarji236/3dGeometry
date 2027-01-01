@@ -1,0 +1,229 @@
+.edition[data-print] {
+  font-family: manrope, Arial, sans-serif;
+}
+.edition[data-print] :is(h1, .mini-heading, h2, h3, strong) {
+  font-family: var(--commission, var(--display));
+  font-weight: 400;
+}
+.edition[data-print] .cover {
+  background: radial-gradient(
+    ellipse at var(--pool, 80% 45%),
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 52%
+  );
+}
+.edition[data-print] .reverse {
+  --pool: 23% 50%;
+}
+.edition[data-print] .print {
+  position: relative;
+  isolation: isolate;
+}
+.edition[data-print] .banner .print {
+  position: absolute;
+}
+.edition[data-print] .print:before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  box-shadow: 0 0 0 3cqw color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.edition[data-print] .print .sculpture {
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  filter: drop-shadow(0 2cqw 1.65cqw color-mix(in srgb, var(--accent) 26%, transparent));
+}
+.edition[data-print] :is(.action, button) {
+  transition: transform 0.3s;
+}
+.edition[data-print] .action:hover {
+  transform: translateY(-4px);
+}
+.edition[data-print] .cover small {
+  font-family: jetbrains-mono, monospace;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.edition:is(
+    [data-print='grid'],
+    [data-print='stack'],
+    [data-print='type'],
+    [data-print='steps'],
+    [data-print='bars']
+  )
+  .cover {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 7%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 11cqw;
+  background-position: 6cqw 0;
+}
+.edition:is([data-print='tunnel'], [data-print='type'], [data-print='bars'], [data-print='peaks'])
+  :is(h1, .mini-heading) {
+  text-transform: uppercase;
+  font-size: calc(var(--scale) * 10cqw);
+  line-height: 0.92;
+}
+.edition:is([data-print='wave'], [data-print='eclipse'], [data-print='sun'], [data-print='petal'])
+  :is(h1, .mini-heading) {
+  font-style: italic;
+  letter-spacing: -0.052em;
+}
+.edition:is([data-print='fold'], [data-print='mesh'], [data-print='steps'], [data-print='grid'])
+  .print:before {
+  border-radius: 0;
+  rotate: 12deg;
+}
+.edition:is([data-print='loops'], [data-print='tiles'], [data-print='burst']) .arch .print {
+  background: color-mix(in srgb, var(--highlight, #fff) 30%, transparent);
+  border-radius: 45% 45% 12px 12px;
+}
+.edition:is([data-print='orbit'], [data-print='helix'], [data-print='ribbon'], [data-print='dots'])
+  .print:before {
+  inset: 16% -3%;
+  transform: rotate(-40deg);
+}
+.edition[data-print='mesh'] .words :is(h1, .mini-heading),
+.edition[data-print='dots'] .words :is(h1, .mini-heading) {
+  font-size: calc(6.35cqw * var(--scale));
+}
+.edition .folio-index {
+  display: grid;
+  grid-template-columns: 52% 40%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4cqw;
+}
+.edition .folio-index button {
+  width: 100%;
+  text-align: left;
+  padding: 2.5cqw 0;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  border-top: 1px solid;
+  border-radius: 0;
+  font: 400 clamp(19px, 2.8cqw, 64px)/1.1 var(--commission, var(--display));
+  letter-spacing: -0.035em;
+}
+.folio-index span {
+  margin-left: auto;
+}
+.folio-index [aria-pressed='true'] {
+  color: color-mix(in srgb, var(--accent) 66%, var(--ink));
+  transform: translateX(1cqw);
+}
+.folio-index figure {
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
+  border-radius: min(var(--radius), 3cqw);
+  padding: 2cqw;
+  perspective: 900px;
+  overflow: clip;
+}
+.folio-index svg {
+  rotate: var(--turn);
+  transform: rotateY(-12deg);
+  transition: transform 0.6s;
+}
+.folio-index figure:hover svg {
+  transform: rotateY(18deg);
+}
+.folio-index figcaption {
+  font: 400 max(12px, 1.15cqw) jetbrains-mono;
+}
+.edition .press-note {
+  background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+}
+.edition .press-note p {
+  margin-left: auto;
+  max-width: 41ch;
+  font-size: max(17px, 2.3cqw);
+}
+.edition[data-print] footer {
+  background:
+    radial-gradient(ellipse at 95% 150%, color-mix(in srgb, var(--accent) 58%, transparent), transparent 52%),
+    var(--ink);
+}
+.p-page.petal .p-stage {
+  background: radial-gradient(
+    ellipse at 81% 45%,
+    color-mix(in srgb, var(--pop) 20%, transparent),
+    transparent 59%
+  );
+}
+.p-page.pulse .p-stage {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 5cqw,
+    color-mix(in srgb, var(--spark) 12%, transparent) 5cqw calc(5cqw + 1px)
+  );
+}
+.p-page.lunar .p-stage {
+  background: radial-gradient(
+    ellipse at 54% -7%,
+    color-mix(in srgb, var(--spark) 39%, transparent),
+    transparent 72%
+  );
+}
+.p-page.dune .p-stage {
+  background: linear-gradient(
+    165deg,
+    transparent 52%,
+    color-mix(in srgb, var(--pop) 25%, transparent) 52.1%,
+    transparent
+  );
+}
+canvas.sculpture:not(.cast) {
+  background: repeating-radial-gradient(ellipse, var(--metal), var(--edge) 1%, #000 2%);
+  border-radius: 48%;
+  mask: radial-gradient(ellipse, #0000 22%, black 22.3% 57%, #0000 57.4%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio-index figure {
+    animation: press-turn 0.6s both;
+  }
+  .edition:not(.mini) .words h1 {
+    animation: press-turn 0.9s both;
+  }
+  @supports (animation-timeline: view()) {
+    .edition:not(.mini, .startup) .print {
+      animation: press-fly both linear;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes press-turn {
+  from {
+    opacity: 0;
+    transform: perspective(800px) translateY(4cqw) rotateX(-23deg);
+  }
+}
+@keyframes press-fly {
+  to {
+    translate: 0 28%;
+    rotate: 32deg;
+  }
+}
+@container (max-width:650px) {
+  .edition[data-print]:not(.mini) .cover .print {
+    position: relative;
+    right: auto;
+  }
+  .edition:not(.mini)[data-print] .words h1 {
+    font-size: calc(11cqw * var(--scale));
+  }
+  .edition .folio-index {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .edition .folio-index button {
+    padding: 18px 0;
+  }
+}

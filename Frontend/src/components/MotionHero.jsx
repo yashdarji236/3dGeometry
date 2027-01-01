@@ -4,6 +4,7 @@ import ResponsiveNav from './ResponsiveNav';
 import { destination } from './links';
 import { scrollView } from './useTemplateScroll';
 import './hero.css';
+import './optics.css';
 
 const repeat = (n, draw) => Array.from({ length: n }, (_, i) => draw(i));
 function Illustration({ id }) {
@@ -247,7 +248,12 @@ export default function MotionHero({ root, template, v, replay, drag, children }
         </div>
       </div>
       <section ref={details} className="mh-detail">
-        <h2>{v.title}</h2>
+        <div className="mh-spread">
+          <h2>{v.title}</h2>
+          <div className="mh-proof" style={{ '--page': index }} aria-hidden="true">
+            <Illustration id={template.id} />
+          </div>
+        </div>
         <div className="mh-entries">
           {labels.map((label, i) => (
             <div key={i} className={i === index && !collapsed ? 'mh-current' : ''}>

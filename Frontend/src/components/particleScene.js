@@ -103,7 +103,10 @@ export function mountScene(canvas, template, v, mini, progress) {
           dune: [0.49, 0.469, 0.269],
           lunar: [0.5 + 0.05 * p, 0.36 + 0.08 * p, 0.26],
         }[kind];
-    const unit = (small ? w : Math.min(w / 1.4, h)) * scale * v.zoom;
+    // Each field moves through a different focal plane at the crossover.
+    const bridge = sin(Math.PI * p);
+    const thrust = { petal: 0.4, pulse: 0.15, dune: 0.8, lunar: 0.54 }[kind];
+    const unit = (1 + bridge * thrust) * (small ? w : Math.min(w / 1.4, h)) * scale * v.zoom;
     const x0 = w * (cx + (small ? 0 : kind === 'petal' ? 0.365 : kind === 'pulse' ? 0.397 : 0) * -p),
       y0 = h * (cy - (small ? 0 : 0.03) * p);
     const light = kind === 'petal' || kind === 'dune';
@@ -129,24 +132,17 @@ export function mountScene(canvas, template, v, mini, progress) {
         ctx.globalAlpha = 0.35 - k * 0.029;
         ctx.lineWidth = unit * 0.005;
         ctx.beginPath();
-        ctx.ellipse(
-          0,
-          0,
-          unit * k * 0.36,
-          unit * k * 0.215,
-          0,
-          0,
-          turn,
-        );
+        ctx.ellipse(0, 0, unit * k * 0.36, unit * k * 0.215, 0, 0, turn);
         ctx.stroke();
       }
     }
     const clock = s * v.speed;
     const angle =
-      (kind === 'dune' ? 0.52 + clock * 0.31 : 0.38 * sin(clock * 0.67)) + p * turn;
+      (kind === 'dune' ? 0.52 + clock * 0.31 : 0.38 * sin(clock * 0.67)) +
+      p * turn * { petal: 0.5, pulse: -1, dune: 1.25, lunar: -0.5 }[kind];
     const C = cos(angle),
       S = sin(angle),
-      pitch = 0.19 + 0.09 * sin(clock * 0.56),
+      pitch = 0.19 + 0.09 * sin(clock * 0.56) + bridge * thrust,
       A = cos(pitch),
       B = sin(pitch);
     const size = Math.max(1, unit * (mini ? 0.013 : 0.0076));
@@ -163,7 +159,14 @@ export function mountScene(canvas, template, v, mini, progress) {
       if (i === 0) ctx.fillStyle = v.accent;
       if (i === count * 0.8) ctx.fillStyle = v.highlight;
       ctx.globalAlpha = Math.min(0.99, 0.53 + 0.28 * depth + 0.14 * sin(i + clock * 2));
-      ctx.fillRect(px, py, size, size);
+      const radius = size * Math.max(0.45, 1 + depth * 0.32);
+      if (kind === 'pulse') ctx.fillRect(px, py, radius * (1 + bridge * 6), radius * 0.75);
+      else if (kind === 'dune') ctx.fillRect(px, py, radius, radius * (1 + bridge * 5));
+      else {
+        ctx.beginPath();
+        ctx.arc(px, py, radius * 0.63, 0, turn);
+        ctx.fill();
+      }
       if (i % 11 === 0) {
         ctx.globalAlpha = 0.08;
         ctx.fillRect(px - size, py - size, 3 * size, 3 * size);

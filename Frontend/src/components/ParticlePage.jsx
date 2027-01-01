@@ -18,7 +18,7 @@ function Features({ kind, v }) {
   const options = items.map((name, i) => (
     <button key={i} aria-pressed={active === i} onClick={() => set(i)}>
       {label(i)}
-      {(kind === 'petal' && i === active) && <p>{notes[i]}</p>}
+      {kind === 'petal' && i === active && <p>{notes[i]}</p>}
     </button>
   ));
   return (
@@ -96,11 +96,11 @@ export default function ParticlePage({ template, values: v, mini }) {
         '--size': v.size + 'cqw',
         '--length': (1 + v.travel) * 100 + '%',
         '--family': {
-          sans: 'Arial, sans-serif',
-          mono: 'monospace',
-          serif: 'Georgia, serif',
-          display: 'Impact, Arial, sans-serif',
-          italic: 'Georgia, serif',
+          sans: 'manrope, sans-serif',
+          mono: 'jetbrains-mono, monospace',
+          serif: 'dm-serif-display, Georgia, serif',
+          display: 'anton, Impact, sans-serif',
+          italic: 'cormorant-garamond, Georgia, serif',
         }[v.font],
         '--style': v.font === 'italic' ? 'italic' : 'normal',
         '--weight': v.font === 'display' ? 900 : 400,

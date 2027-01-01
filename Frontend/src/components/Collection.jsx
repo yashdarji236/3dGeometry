@@ -3,11 +3,37 @@ import { useTemplateScroll, scrollView } from './useTemplateScroll';
 import { destination } from './links';
 import { useRef, useState } from 'react';
 import './collection.css';
+import FieldPrint from './FieldPrint';
+import './field.css';
 
-function Photo({ src, mini }) {
+const faces = {
+  vista: 'space-grotesk',
+  postcards: 'cormorant-garamond',
+  horizon: 'anton',
+  windows: 'dm-serif-display',
+  summit: 'manrope',
+  folio: 'playfair-display',
+  contactsheet: 'jetbrains-mono',
+  masthead: 'archivo-black',
+  sanctuary: 'manrope',
+  sprint: 'barlow-condensed',
+  ritual: 'cormorant-garamond',
+  tide: 'dm-serif-display',
+  garden: 'space-grotesk',
+  ledger: 'jetbrains-mono',
+  wallet: 'manrope',
+  vault: 'playfair-display',
+  arc: 'space-grotesk',
+  board: 'barlow-condensed',
+  dispatch: 'dm-serif-display',
+  network: 'space-grotesk',
+};
+
+function Photo({ src, mini, variant, index }) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className="photo">
+    <div className="photo" style={{ '--i': index }}>
+      <FieldPrint variant={variant} index={index} />
       {!failed && /^https?:\/\//i.test(src) && (
         <img src={src} alt="" loading={mini ? 'lazy' : 'eager'} onError={() => setFailed(true)} />
       )}
@@ -121,7 +147,7 @@ function Options({ format, category, items, photo, choose, action }) {
 
 export default function Collection({ template, values: v, mini = false }) {
   const root = useRef(null);
-  useTemplateScroll(root,mini);
+  useTemplateScroll(root, mini);
   const [subject, setSubject] = useState('');
   const { variant, category, format } = template;
   const nav = v.nav.split(',').slice(0, 3);
@@ -129,16 +155,17 @@ export default function Collection({ template, values: v, mini = false }) {
     .split('|')
     .filter((x) => x.trim())
     .map((x) => x.split(/\s*\/\s*/, 2));
-  const jump = (i) => scrollView(root.current,{top:root.current.querySelectorAll('section,footer')[i]});
+  const jump = (i) => scrollView(root.current, { top: root.current.querySelectorAll('section,footer')[i] });
   const choose = (name) => {
     setSubject(name);
     jump(2);
   };
   const photo = (i) => {
     const src = v['photo' + i] ?? v.photo0;
-    return <Photo key={i + src} src={src} mini={mini} />;
+    return <Photo variant={variant} index={i} key={i + src} src={src} mini={mini} />;
   };
   const style = {
+    '--font': v.font === template.controls.find((c) => c.key === 'font')?.value ? faces[variant] : undefined,
     '--paper': v.background,
     '--ink': v.ink,
     '--pop': v.accent,
@@ -173,7 +200,7 @@ export default function Collection({ template, values: v, mini = false }) {
           </ResponsiveNav>
         </header>
         <div className="scene">
-          <div className="pictures">
+          <div className="pictures" aria-hidden="true">
             {Array.from({ length: counts[variant] || 1 }, (_, i) => photo(i))}
             {['garden', 'ledger', 'wallet', 'vault'].includes(variant) && (
               <div className="token" aria-hidden="true">
@@ -195,7 +222,10 @@ export default function Collection({ template, values: v, mini = false }) {
             {mini ? (
               <b className="go">{v.button} →</b>
             ) : (
-              <button className="go" onClick={() => destination(v.ctaUrl)?location.assign(destination(v.ctaUrl)):jump(0)}>
+              <button
+                className="go"
+                onClick={() => (destination(v.ctaUrl) ? location.assign(destination(v.ctaUrl)) : jump(0))}
+              >
                 {v.button} →
               </button>
             )}
@@ -205,7 +235,12 @@ export default function Collection({ template, values: v, mini = false }) {
       {!mini && (
         <>
           <section className="choices">
-            <h2>{nav[0]}</h2>
+            <div className="field-title">
+              <h2>{nav[0]}</h2>
+              <span>
+                {v.brand} &nbsp; / &nbsp; {String(items.length).padStart(2, '0')}
+              </span>
+            </div>
             {items.length > 0 && (
               <Options
                 items={items}
@@ -226,7 +261,10 @@ export default function Collection({ template, values: v, mini = false }) {
                 {v.contact} →
               </button>
             </div>
-            {photo(2)}
+            <div className="field-stack">
+              {photo(2)}
+              {photo(1)}
+            </div>
           </section>
           <footer>
             <small>03 / {nav[2]}</small>
@@ -243,7 +281,7 @@ export default function Collection({ template, values: v, mini = false }) {
             >
               {v.email} →
             </a>
-            <button onClick={() => scrollView(root.current,{top:0})}>Back to top ↑</button>
+            <button onClick={() => scrollView(root.current, { top: 0 })}>Back to top ↑</button>
           </footer>
         </>
       )}

@@ -1,0 +1,166 @@
+.mh .mh-layout {
+  perspective: 1000px;
+}
+.mh .mh-layout > .mh-art {
+  filter: drop-shadow(0 2cqw 2cqw color-mix(in srgb, var(--accent) 24%, transparent));
+  transform: rotateY(calc(var(--tilt, -15deg) + var(--travel-y) * 70deg))
+    rotateX(calc(var(--travel-y) * -40deg));
+}
+.mh-beams .mh-layout > .mh-art {
+  --tilt: 12deg;
+  filter: drop-shadow(0 0 1cqw var(--accent));
+}
+.mh-ink .mh-layout > .mh-art {
+  --tilt: -12deg;
+  box-shadow: 1.35cqw 1.35cqw var(--ink);
+}
+.mh-contour .mh-layout > .mh-art {
+  --tilt: 24deg;
+  filter: drop-shadow(-0.6cqw 0.6cqw var(--paper));
+}
+.mh-neon .mh-layout > .mh-art {
+  --tilt: 10deg;
+  filter: drop-shadow(0 0 0.86cqw var(--primary));
+}
+.mh-aurora .mh-layout > .mh-art {
+  outline: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  outline-offset: 1.12cqw;
+  border-radius: 50%;
+}
+.mh-ripple .mh-layout > .mh-art {
+  --tilt: 36deg;
+  filter: drop-shadow(-0.4cqw 0.5cqw var(--paper));
+}
+.mh-orbs .mh-layout > .mh-art {
+  --tilt: -23deg;
+  filter: drop-shadow(1cqw 2cqw 2cqw var(--primary));
+}
+.mh-nebula .mh-layout > .mh-art {
+  --tilt: 0deg;
+  filter: drop-shadow(0 0 2cqw color-mix(in srgb, var(--primary) 56%, transparent));
+}
+.mh-horizon .mh-layout > .mh-art {
+  --tilt: -26deg;
+  filter: drop-shadow(0 1cqw var(--paper));
+}
+.mh .mh-detail {
+  position: relative;
+  overflow: clip;
+  min-height: 94cqh;
+}
+.mh-spread {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 34%;
+  gap: 3cqw;
+  min-width: 0;
+}
+.mh-spread h2 {
+  min-width: 0;
+  text-wrap: balance;
+}
+.mh .mh-proof {
+  position: relative;
+  height: 22cqw;
+  perspective: 800px;
+  display: grid;
+  place-items: center;
+}
+.mh .mh-spread .mh-proof > .mh-art {
+  position: static;
+  width: 72%;
+  inset: auto;
+  transform-origin: center;
+  rotate: none;
+  translate: none;
+  scale: 1;
+  transform: rotateY(calc(-34deg + var(--page) * 33deg)) rotateZ(calc(var(--page) * 32deg));
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mh .mh-entries > div {
+  position: relative;
+}
+.mh .mh-entries .mh-current:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -2px;
+  height: 3px;
+  background: var(--accent);
+  width: 100%;
+  transform-origin: left;
+}
+.mh-ink .mh-proof {
+  border-block: 1px solid;
+}
+.mh-contour .mh-proof {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.mh-ripple .mh-proof {
+  background: var(--paper);
+  border-block: 1px solid var(--primary);
+}
+.mh-horizon .mh-proof {
+  background: repeating-linear-gradient(90deg, transparent 0 2cqw, #fff2 2cqw calc(2cqw + 1px));
+}
+.mh .mh-detail .mh-note {
+  max-width: 45ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mh-entries .mh-current:before {
+    animation: mh-mark 0.52s both;
+  }
+  @supports (animation-timeline: view()) {
+    .mh .mh-spread {
+      animation: mh-proof-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+@keyframes mh-mark {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes mh-proof-in {
+  from {
+    opacity: 0.2;
+    transform: perspective(1000px) translateY(7cqw) rotateX(-35deg);
+  }
+}
+@container (max-width:680px) {
+  .mh .mh-spread h2 {
+    font-size: 8.2cqw;
+  }
+  .mh-spread {
+    grid-template-columns: 1fr 26%;
+  }
+  .mh .mh-detail {
+    min-height: auto;
+    padding-block: 15cqw;
+  }
+  .mh .mh-layout > .mh-art {
+    --tilt: 0deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh .mh-proof .mh-art {
+    transition: none !important;
+  }
+}
+@container (min-width:681px) {
+  .mh:is(.mh-ink, .mh-ripple, .mh-horizon) .mh-spread {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 2cqw;
+  }
+  .mh:is(.mh-ink, .mh-ripple, .mh-horizon) .mh-proof {
+    width: 28cqw;
+  }
+  .mh:is(.mh-ink, .mh-ripple, .mh-horizon) .mh-spread h2 {
+    font-size: 4.65cqw;
+  }
+}

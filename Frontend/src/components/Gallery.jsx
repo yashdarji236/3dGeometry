@@ -2,9 +2,8 @@ import useSiteScroll from './useSiteScroll';
 import { samples } from '../templates/samples';
 import { Spotlight, Reviews } from './Storefront';
 import { fetchStore } from '../api/client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Collection from './Collection';
-import Edition from './Edition';
 import { defaultsFor, TEMPLATES } from '../templates';
 import { categoryOf, promptFor } from '../templates/share';
 
@@ -61,7 +60,6 @@ function Card({ template: t }) {
   const start = () => {
     if (t.layout === 'kinetic' && !matchMedia('(prefers-reduced-motion: reduce)').matches) play(true);
   };
-  const Preview = t.layout === 'collection' ? Collection : Edition;
   const [status, setStatus] = useState('Copy prompt');
   const copy = async () => {
     try {
@@ -83,9 +81,9 @@ function Card({ template: t }) {
         className="shot"
         href={`#${t.id}`}
       >
-        {['edition', 'collection'].includes(t.layout) ? (
+        {t.layout === 'collection' ? (
           <div inert aria-hidden="true">
-            <Preview mini template={t} values={defaultsFor(t)} />
+            <Collection mini template={t} values={defaultsFor(t)} />
           </div>
         ) : (
           <img draggable="false" src={`/previews/${t.id}.jpg`} alt="" loading="lazy" />
@@ -113,7 +111,14 @@ function Card({ template: t }) {
 }
 
 export default function Gallery({ query, user }) {
-  useSiteScroll();
+  const smooth = useSiteScroll();
+  const library = useRef(null);
+  function browse() {
+    if (smooth.current)
+      smooth.current.scrollTo(library.current, { offset: -document.querySelector('.bar').offsetHeight });
+    else library.current.scrollIntoView();
+    library.current.focus({ preventScroll: true });
+  }
   const [store, update] = useState({ reviews: [], popular: [] });
   function reload() {
     fetchStore()
@@ -139,10 +144,10 @@ export default function Gallery({ query, user }) {
 
   return (
     <main className="gallery">
-      {!q && <Spotlight />}
-      <div className="library-head">
+      {!q && <Spotlight browse={browse} />}
+      <div className="library-head" ref={library} tabIndex={-1}>
         <h2>
-          {q ? 'Search results' : 'Template library'} · {list.length}
+          {q ? 'Search results' : 'Template library'} <sup>{list.length}</sup>
         </h2>
         <div className="sorts">
           {Object.keys(SORTS)
@@ -172,7 +177,10 @@ export default function Gallery({ query, user }) {
       )}
       <Reviews user={user} reviews={store.reviews} reload={reload} />
       <footer className="storelinks">
-        © Tilzo Labs{' '}
+        <strong>Tilzo Labs</strong>{' '}
+        <button onClick={() => (smooth.current ? smooth.current.scrollTo(0) : window.scrollTo(0, 0))}>
+          Back to top ↑
+        </button>
         {['License', 'Terms', 'Privacy', 'Refunds'].map((name) => (
           <a key={name} href={'/' + name.toLowerCase() + '.html'}>
             {name}

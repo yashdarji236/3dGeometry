@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Full-screen animated backgrounds. Each STYLE returns a color for point p at time t.
 const HEAD = `
-uniform float t, zoom, angle, detail;
+uniform float t, zoom, angle, detail, scrub;
 uniform vec2 offset, res;
 uniform vec3 bg, a, b;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -13,13 +13,30 @@ float noise(vec2 p){
 float fbm(vec2 p){ float v = 0.0, s = 0.5; for (int i = 0; i < 5; i++) { v += s * noise(p); p *= 2.03; s *= 0.5; } return v; }
 `;
 
-const MAIN = `
+// Distort the light field as the visitor passes the title. Each shader
+// resolves back to a flat surface at the end of the chapter.
+const bends={
+  aurora:'p.y+=.14*sin(4.*p.x+scrub*7.);',
+  ink:'p.x+=.21*sin(3.*p.y+2.*scrub);',
+  beams:'p*=1.+.56*length(p);',
+  contour:'p.y+=.13*sin(9.*p.x)+.12*cos(9.*p.y);',
+  nebula:'float w=exp(-2.*length(p))*2.;p=mat2(cos(w),sin(w),-sin(w),cos(w))*p;',
+  ripple:'p*=1.+.17*cos(34.*length(p)-scrub*13.);',
+  neon:'p.y+=.13*cos(7.*p.x-5.*scrub);',
+  orbs:'p*=1.+.8*dot(p,p);',
+  horizon:'p.y*=1.+1.5*abs(p.x);'
+};
+
+const MAIN = (name)=>`
 void main(){
   vec2 p = (gl_FragCoord.xy - 0.5 * res) / res.y;
   p = (p - offset) / zoom;
   float c = cos(angle), s = sin(angle);
   p = mat2(c, -s, s, c) * p;
-  gl_FragColor = vec4(style(p), 1.0);
+  vec2 base=p;
+  ${bends[name]}
+  float k=sin(scrub*3.141593);
+  gl_FragColor = vec4(style(mix(base,p,k)), 1.0);
 }`;
 
 const STYLES = {
@@ -65,7 +82,7 @@ const STYLES = {
 export default function flow(name) {
   return ({ world, v }) => {
     const uniforms = {
-      t: { value: 0 }, zoom: { value: 1 }, angle: { value: 0 }, detail: { value: v.detail },
+      scrub:{value:0}, t: { value: 0 }, zoom: { value: 1 }, angle: { value: 0 }, detail: { value: v.detail },
       offset: { value: new THREE.Vector2() }, res: { value: new THREE.Vector2(1, 1) },
       bg: { value: new THREE.Color(v.background) }, a: { value: new THREE.Color(v.primary) }, b: { value: new THREE.Color(v.accent) },
     };
@@ -73,7 +90,7 @@ export default function flow(name) {
       uniforms,
       depthWrite: false,
       vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: `${HEAD}vec3 style(vec2 p){ ${STYLES[name]} }${MAIN}`,
+      fragmentShader: `${HEAD}vec3 style(vec2 p){ ${STYLES[name]} }${MAIN(name)}`,
     });
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
     plane.frustumCulled = false;
@@ -85,6 +102,7 @@ export default function flow(name) {
     world.add(plane);
     return {
       update(time, live, travel = 0) {
+        uniforms.scrub.value = travel;
         uniforms.t.value = time + 8 + travel * 4;
         uniforms.zoom.value = live.scale * (1 + travel * 0.35);
         uniforms.angle.value = (live.angle * Math.PI) / 180;

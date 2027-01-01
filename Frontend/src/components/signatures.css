@@ -1,0 +1,220 @@
+.tpl.auth {
+  isolation: isolate;
+  font-family: manrope, sans-serif;
+  --font: space-grotesk;
+}
+.auth .sculpture {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.auth > .sculpture {
+  z-index: -1;
+}
+.auth .auth-art > .sculpture {
+  height: 80%;
+  top: 1%;
+}
+.auth .auth-art {
+  isolation: isolate;
+}
+.auth .auth-art:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -130px 110px -60px #0008;
+  background: linear-gradient(transparent 43%, #0007);
+  pointer-events: none;
+  z-index: 0;
+}
+.auth .auth-story,
+.auth .auth-mark {
+  z-index: 1;
+}
+.auth .auth-form h1,
+.auth .auth-art h2 {
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.auth .auth-fields input {
+  transition:
+    background 0.28s,
+    box-shadow 0.28s;
+}
+.auth .auth-fields input:focus {
+  background: color-mix(in srgb, var(--accent) 7%, var(--form));
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.auth .auth-submit {
+  transition: transform 0.25s;
+}
+.auth .auth-submit:hover {
+  transform: translateY(-2px);
+}
+.auth.auth-portrait {
+  --font: dm-serif-display;
+}
+.auth.auth-steps {
+  --font: manrope;
+}
+.auth-steps .auth-fields input,
+.auth-steps .auth-submit {
+  border-radius: 3px;
+}
+.auth.auth-showcase {
+  --font: barlow-condensed;
+}
+.auth-showcase .auth-form h1 {
+  text-transform: uppercase;
+  font-size: 38px;
+  letter-spacing: 0;
+}
+.auth.auth-journey {
+  --font: space-grotesk;
+}
+.auth-journey .auth-submit {
+  border-radius: 50px;
+}
+.auth.auth-glass {
+  --font: manrope;
+}
+.auth-glass > .sculpture,
+.auth-tabs > .sculpture {
+  left: -6%;
+  width: 64%;
+}
+.auth-glass .auth-shell,
+.auth-tabs .auth-shell {
+  margin-right: 10cqw;
+}
+.auth.auth-editorial {
+  --font: dm-serif-display;
+}
+.auth-editorial > .sculpture {
+  width: 30%;
+  height: 35%;
+  top: auto;
+  bottom: 0;
+  left: 7%;
+  z-index: 1;
+}
+.auth-editorial .auth-form {
+  align-content: start;
+  row-gap: 28px;
+}
+.auth.auth-sheet {
+  --font: archivo-black;
+}
+.auth-sheet .auth-art .sculpture {
+  width: 72%;
+  left: 43%;
+  top: 0;
+  height: 100%;
+}
+.auth-tabs .auth-form h1 {
+  font-family: playfair-display;
+}
+.auth.auth-terminal {
+  --font: jetbrains-mono;
+  font-family: jetbrains-mono, monospace;
+}
+.auth-terminal > .sculpture {
+  left: 45%;
+  width: 55%;
+}
+.auth-terminal .auth-shell {
+  margin-left: 8cqw;
+}
+.auth.auth-magic {
+  --font: space-grotesk;
+}
+.auth-magic > .sculpture {
+  height: 100%;
+  top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth .auth-form {
+    animation: sign-in 0.72s cubic-bezier(0.17, 0.7, 0.21, 1) both;
+  }
+}
+@keyframes sign-in {
+  from {
+    opacity: 0;
+    transform: perspective(800px) translateY(22px) rotateX(-9deg);
+  }
+}
+@container (max-width:800px) {
+  .auth:is(.auth-tabs, .auth-terminal, .auth-glass) .auth-shell {
+    margin: auto;
+  }
+  .auth-editorial > .sculpture {
+    display: none;
+  }
+  .auth > .sculpture {
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+  }
+}
+@container (min-width:700px) and (max-width:980px) {
+  .auth:is(.auth-terminal, .auth-tabs, .auth-glass) .auth-shell {
+    width: min(50cqw, 420px);
+  }
+  .auth:is(.auth-tabs, .auth-glass) .auth-shell {
+    margin-right: 4cqw;
+  }
+  .auth-terminal .auth-shell {
+    margin-left: 4cqw;
+  }
+  .auth-editorial > .sculpture {
+    display: block;
+    height: 26%;
+    width: 31%;
+    bottom: 4%;
+  }
+}
+.auth.auth-editorial > .sculpture {
+  top: auto;
+  bottom: 0;
+  left: 3%;
+  width: 24%;
+  height: 25%;
+}
+.auth.auth-editorial .auth-shell {
+  position: relative;
+}
+@container (max-height:510px) {
+  .auth.auth-editorial > .sculpture {
+    display: none;
+  }
+}
+@container (min-width:701px) and (max-width:980px) {
+  .auth.auth-terminal > .sculpture {
+    left: 49%;
+    width: 51%;
+  }
+  .auth.auth-tabs > .sculpture,
+  .auth.auth-glass > .sculpture {
+    left: -9%;
+    width: 63%;
+    height: 100%;
+    top: 0;
+  }
+}
+.auth .auth-shell {
+  flex-shrink: 0;
+}
+.auth .auth-form {
+  min-width: 0;
+}
+.auth .auth-fields input {
+  min-width: 0;
+}

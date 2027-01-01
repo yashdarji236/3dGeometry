@@ -114,7 +114,23 @@ export default function MediaStage({ design, values, progress }) {
           s.x + (design === 'fan' ? travel * 34 : 0),
           s.y - travel * 46,
         );
-        el.style.transform = transform;
+        const swing = (i % 2 ? 1 : -1) * Math.sin(travel * Math.PI);
+        const [yaw, lift, bank] = {
+          arc: [38, 20, 0],
+          fan: [-24, 30, 14],
+          columns: [21, 14, -6],
+          orbit: [42, 11, 18],
+          wall: [-32, 23, 8],
+        }[design];
+        el.style.transform =
+          transform +
+          ' perspective(760px) rotateY(' +
+          yaw * swing +
+          'deg) translateZ(' +
+          lift * swing +
+          'cqw) rotate(' +
+          bank * swing +
+          'deg)';
         if (z !== undefined) el.style.zIndex = z;
       });
       frame = requestAnimationFrame(tick);

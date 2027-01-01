@@ -1,3 +1,4 @@
+import {directFilm} from './films';
 import { upgradeExhibit } from './exhibits';
 import { heroes } from './heroes';
 import {kinetic} from './kinetic';
@@ -219,6 +220,7 @@ TEMPLATES.forEach((t,i)=>{if(t.category==="Product launch" || ["earbuds","dune"]
 
 TEMPLATES.push(...kinetic);
 for(const t of TEMPLATES){
+ directFilm(t);
  if(['framed','media'].includes(t.layout)) upgradeExhibit(t);
  if(t.layout==='auth')Object.assign(t.text,{formUrl:'',forgotUrl:'',socialUrls:''});
  else {

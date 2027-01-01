@@ -25,6 +25,7 @@ export function promptFor(t, values) {
 }
 function descriptionFor(t, values) {
   const v = values || savedValues(t);
+  if(t.film) return ['Build a scroll-directed 3D page with a '+t.film.camera+' camera move, '+t.film.face+' headings and a persistent draggable object. Use two illustrated chapters and a contact footer.',...Object.keys(t.text).map(k=>k+' '+v[k])].join('\n');
   if(t.layout==='kinetic') return [t.name, 'Illustrate '+t.artwork+' with animated SVG, a responsive hero and an interactive accordion.', ...Object.keys(t.text).map(k=>k+' '+v[k]), ...t.controls.map(c=>c.label+' '+v[c.key])].join('\n');
   if(t.layout==='launch') return ['Design a scroll-driven 3D product launch for '+v.brand+' using a perspective camera. Lower and center the object, alternate sides and rotate on X, Y and Z with synchronized word reveals. Pair each pipe-separated feature with its description, then provide a drag-to-rotate inspection with no slider or progress rail and a contact footer with replay. Support mobile and reduced motion.', ...Object.keys(t.text).map(k=>k+': '+v[k]),...t.controls.map(c=>c.label+': '+v[c.key])].join('\n');
   if (t.experience) return [
